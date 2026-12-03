@@ -15,8 +15,6 @@ router.get('/', async (req, res) => {
 });
 
 
-// ===== CONSULTAS (van antes de las rutas /:id) =====
-
 // 1. Proyectos por estado (ACTIVO, EN_PAUSA, FINALIZADO)
 router.get("/estado/:estado", async (req, res) => {
     try {
@@ -51,7 +49,6 @@ router.get("/provincia/:provincia", async (req, res) => {
 });
 
 
-// ===== CRUD por id (siempre de último) =====
 
 //GET ID
 router.get("/:id", async (req, res) => {

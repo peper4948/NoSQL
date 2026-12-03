@@ -60,14 +60,12 @@ $(document).ready(function () {
     });
 });
 
-// Convierte una fecha ISO a formato yyyy-mm-dd para <input type="date">
 function fechaParaInput(valor) {
     if (!valor) return '';
     const fecha = new Date(valor);
     return isNaN(fecha) ? '' : fecha.toISOString().slice(0, 10);
 }
 
-// Muestra la fecha en formato dd/mm/aaaa (sin desfase por zona horaria)
 function fechaParaTabla(valor) {
     const iso = fechaParaInput(valor);
     if (!iso) return '';

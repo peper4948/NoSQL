@@ -15,7 +15,7 @@ router.get('/', async (req, res) => {
 });
 
 
-// ===== CONSULTAS (van antes de las rutas /:id) =====
+
 
 // 1. Usuarios por rol (ADMIN, COORDINADOR, CAMPO, VOLUNTARIO, CIUDADANO)
 router.get("/rol/:rol", async (req, res) => {
@@ -50,7 +50,7 @@ router.get("/activos", async (req, res) => {
 });
 
 
-// ===== CRUD por id (siempre de último) =====
+
 
 //GET ID
 router.get("/:id", async (req, res) => {

@@ -16,7 +16,7 @@ router.get('/', async (req, res) => {
 });
 
 
-// ===== CONSULTAS (van antes de las rutas /:id) =====
+
 
 // 1. Avances de un proyecto (por idProyecto), del más viejo al más reciente
 router.get("/proyecto/:idProyecto", async (req, res) => {
@@ -35,7 +35,7 @@ router.get("/proyecto/:idProyecto", async (req, res) => {
 });
 
 
-// ===== CRUD por id (siempre de último) =====
+
 
 //GET ID
 router.get("/:id", async (req, res) => {
