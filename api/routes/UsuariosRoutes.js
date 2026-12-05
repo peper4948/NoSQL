@@ -1,6 +1,19 @@
 const express = require('express');
 const router = express.Router();
+const bcrypt = require('bcryptjs');
 const Usuario = require('../models/usuarios');
+
+// Encripta la contraseña y normaliza el correo antes de guardar
+async function prepararDatos(datos) {
+    const copia = { ...datos };
+    if (copia.correo) copia.correo = copia.correo.trim().toLowerCase();
+    if (copia.contra) {
+        copia.contra = await bcrypt.hash(copia.contra, 10);
+    } else {
+        delete copia.contra; // al editar sin contraseña, se conserva la actual
+    }
+    return copia;
+}
 //GET
 router.get('/', async (req, res) => {
     try {
@@ -50,7 +63,7 @@ router.get("/activos", async (req, res) => {
 });
 
 
-
+// ===== CRUD por id (siempre de último) =====
 
 //GET ID
 router.get("/:id", async (req, res) => {
@@ -68,8 +81,8 @@ router.get("/:id", async (req, res) => {
 
 //POST
 router.post("/", async (req, res) => {
-    const usuario = new Usuario(req.body);
     try {
+        const usuario = new Usuario(await prepararDatos(req.body));
         const nuevo = await usuario.save();
         const { contra, ...sinContra } = nuevo.toObject(); // no se devuelve la contraseña
         res.status(201).json(sinContra);
@@ -82,7 +95,7 @@ router.post("/", async (req, res) => {
 //PUT ID
 router.put("/:id", async (req, res) => {
     try {
-        const usuario = await Usuario.findByIdAndUpdate(req.params.id, req.body, { runValidators: true });
+        const usuario = await Usuario.findByIdAndUpdate(req.params.id, await prepararDatos(req.body), { runValidators: true });
         if (!usuario) {
             return res.status(404).json({ mensaje: "Usuario no encontrado" });
         }
@@ -96,6 +109,10 @@ router.put("/:id", async (req, res) => {
 //DELETE
 router.delete("/:id", async (req, res) => {
     try {
+        const objetivo = await Usuario.findById(req.params.id);
+        if (objetivo && objetivo.idUsuario === req.usuario.idUsuario) {
+            return res.status(400).json({ mensaje: "No puede eliminar su propia cuenta" });
+        }
         const usuario = await Usuario.findByIdAndDelete(req.params.id);
         if (!usuario) {
             return res.status(404).json({ mensaje: "Usuario no encontrado" });

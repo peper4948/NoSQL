@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarViva · Crear cuenta</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="/css/sitio.css" rel="stylesheet">
+</head>
+<body class="pagina-acceso fondo-registro">
+  <header class="encabezado-acceso">
+    <a class="logo-mv" href="/">MarViva</a>
+    <a class="volver-inicio" href="/">← Volver al inicio</a>
+  </header>
+
+  <main>
+    <div class="caja-acceso">
+      <div class="tarjeta-vidrio">
+        <div>
+          <h1>Crear cuenta</h1>
+          <p class="subtitulo">Las cuentas nuevas son de tipo ciudadano y pueden enviar reportes.</p>
+
+          <div id="mensaje" class="alert d-none" role="alert"></div>
+
+          <form id="formRegistro" novalidate>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre completo</label>
+              <input type="text" class="form-control campo-vidrio" id="nombre" autocomplete="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="correo" class="form-label">Correo</label>
+              <input type="email" class="form-control campo-vidrio" id="correo" autocomplete="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="contra" class="form-label">Contraseña</label>
+              <input type="password" class="form-control campo-vidrio" id="contra" autocomplete="new-password" minlength="6" required>
+              <div class="form-text">Mínimo 6 caracteres.</div>
+            </div>
+            <div class="mb-4">
+              <label for="contra2" class="form-label">Confirmar contraseña</label>
+              <input type="password" class="form-control campo-vidrio" id="contra2" autocomplete="new-password" required>
+            </div>
+            <button type="submit" class="btn btn-arena w-100" id="btnRegistrar">Crear cuenta</button>
+          </form>
+        </div>
+      </div>
+      <p class="text-center pie-acceso mt-4 mb-0">¿Ya tenés cuenta? <a href="/login.html">Iniciá sesión</a></p>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    if (obtenerSesion()) window.location.replace('/panel.html');
+
+    function mostrarMensaje(texto, tipo) {
+      $('#mensaje').removeClass('d-none alert-success alert-danger').addClass('alert-' + tipo).text(texto);
+    }
+
+    $('#formRegistro').submit(function (event) {
+      event.preventDefault();
+      const datos = {
+        nombre: $('#nombre').val().trim(),
+        correo: $('#correo').val().trim(),
+        contra: $('#contra').val()
+      };
+
+      if (!datos.nombre || !datos.correo || !datos.contra) {
+        mostrarMensaje('Completá todos los campos', 'danger');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
+        mostrarMensaje('El correo no tiene un formato válido', 'danger');
+        return;
+      }
+      if (datos.contra.length < 6) {
+        mostrarMensaje('La contraseña debe tener al menos 6 caracteres', 'danger');
+        return;
+      }
+      if (datos.contra !== $('#contra2').val()) {
+        mostrarMensaje('Las contraseñas no coinciden', 'danger');
+        return;
+      }
+
+      $('#btnRegistrar').prop('disabled', true).text('Creando cuenta...');
+      $.ajax({
+        type: 'POST',
+        url: '/api/auth/registro',
+        data: JSON.stringify(datos),
+        contentType: 'application/json',
+        dataType: 'json',
+        success: function (sesion) {
+          guardarSesion(sesion);
+          window.location.href = '/panel.html';
+        },
+        error: function (xhr) {
+          const texto = xhr.responseJSON && xhr.responseJSON.mensaje ? xhr.responseJSON.mensaje : 'No se pudo conectar con el servidor';
+          mostrarMensaje(texto, 'danger');
+          $('#btnRegistrar').prop('disabled', false).text('Crear cuenta');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

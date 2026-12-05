@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarViva · Conservación marina</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="/css/sitio.css" rel="stylesheet">
+</head>
+<body class="pagina-inicio">
+
+<main class="portada-video">
+  <!-- Video de fondo: mientras carga (o si falla) se ve la imagen del poster -->
+  <video class="video-fondo" autoplay muted loop playsinline preload="auto" poster="/img/portada.jpg"
+    aria-hidden="true">
+    <source src="/video/cr1.2.mp4" type="video/mp4">
+  </video>
+  <div class="velo-video" aria-hidden="true"></div>
+
+    <button type="button" class="btn-sonido vidrio-oscuro" id="btnSonido" aria-pressed="false" aria-label="Activar sonido del video">
+      <svg id="iconoSonido" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+    </button>
+
+    <div class="portada-centro">
+      <h1>MarViva</h1>
+      <div class="ola ola-clara mx-auto" aria-hidden="true"></div>
+      <p class="portada-org"><strong>Fundación MarViva</strong> · Costa Rica</p>
+      <p class="portada-desc">Gestión de proyectos, zonas de conservación, voluntariado, reportes y donaciones en un solo lugar.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2" id="accionesPortada">
+        <a href="/login.html" class="btn btn-arena-lg">Iniciar sesión</a>
+        <a href="/registro.html" class="btn btn-vidrio-lg vidrio-oscuro">Crear cuenta</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Si ya hay sesión, los botones de la portada llevan al panel
+    if (obtenerSesion()) {
+      $('#accionesPortada').html('<a href="/panel.html" class="btn btn-arena-lg">Ir a mi panel</a>');
+    }
+
+    const video = document.querySelector('.video-fondo');
+
+    // Intenta reproducir el video. Si el navegador bloquea el autoplay (Brave, Safari),
+    // lo arranca con la primera interacción del visitante: clic, tecla o scroll.
+    function intentarReproducir() {
+      const promesa = video.play();
+      if (promesa) {
+        promesa.catch(function () {
+          $(document).one('click keydown scroll touchstart', function () { video.play(); });
+        });
+      }
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Quien pidió "reducir movimiento" ve solo la imagen fija
+      video.removeAttribute('autoplay');
+      video.pause();
+    } else {
+      intentarReproducir();
+    }
+
+    // Botón de sonido: el video arranca sin sonido (los navegadores no dejan
+    // reproducir audio automáticamente) y el usuario lo activa con un clic
+    const ICONO_SILENCIO = '<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+    const ICONO_SONIDO = '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>';
+
+    function pintarBotonSonido() {
+      const conSonido = !video.muted;
+      $('#iconoSonido').html(conSonido ? ICONO_SONIDO : ICONO_SILENCIO);
+      $('#btnSonido')
+        .attr('aria-pressed', conSonido)
+        .attr('aria-label', conSonido ? 'Silenciar video' : 'Activar sonido del video');
+    }
+
+    $('#btnSonido').on('click', function () {
+      video.muted = !video.muted;
+      if (!video.muted) {
+        video.volume = 0.6;
+        video.play();
+      }
+      pintarBotonSonido();
+    });
+
+    pintarBotonSonido();
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Estilos compartidos de las páginas nuevas (inicio, login, registro, panel) */
+:root {
+  --mv-oscuro: #0b3d4a;
+  --mv-turquesa: #1a7f86;
+  --mv-claro: #e8f4f4;
+  --mv-arena: #f6ecdc;
+  --mv-espuma: #e6f6f4;
+  --mv-fuente: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mv-serif: 'Fraunces', Georgia, serif;
+}
+
+/* ===== Efecto vidrio (estilo Apple) ===== */
+.vidrio {
+  background: rgba(255, 255, 255, .55);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, .6);
+  box-shadow: 0 8px 32px rgba(11, 61, 74, .12), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+.vidrio-oscuro {
+  background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .28);
+  box-shadow: 0 12px 40px rgba(3, 30, 38, .35), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+body { background-color: #f8f9fa; }
+
+/* Portada (inicio): video de playas a pantalla completa con el contenido centrado */
+.pagina-inicio { font-family: var(--mv-fuente); background: #06222b; }
+/* Menú flotante de vidrio (inicio, login y registro) */
+.menu-flotante { position: absolute; top: 1rem; left: 0; right: 0; z-index: 10; padding: 0 1rem; }
+.menu-flotante .navbar {
+  max-width: 1140px; margin: 0 auto; border-radius: 1rem; padding: .55rem 1.1rem;
+}
+.portada-video {
+  position: relative; min-height: 100vh; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 7rem 1.5rem 4rem; text-align: center; color: #fff;
+}
+.video-fondo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+}
+/* Velo para que el texto se lea sobre cualquier parte del video */
+.velo-video {
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(4, 40, 52, .55) 0%, rgba(4, 40, 52, .25) 40%, rgba(4, 40, 52, .65) 100%),
+    radial-gradient(ellipse at center, rgba(4, 40, 52, .35) 0%, transparent 70%);
+}
+.portada-centro { position: relative; z-index: 2; max-width: 46rem; }
+.portada-centro h1 {
+  font-family: var(--mv-serif); font-weight: 700;
+  font-size: clamp(2.4rem, 6vw, 4.8rem); line-height: 1.06;
+  margin-bottom: 1.75rem; text-shadow: 0 2px 24px rgba(0, 0, 0, .25);
+}
+.ola {
+  width: 9rem; height: 10px; margin-bottom: 2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%231a7f86' stroke-width='2'/%3E%3C/svg%3E") repeat-x;
+}
+.ola-clara {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 Q6 0 12 5 T24 5' fill='none' stroke='%23f6ecdc' stroke-width='2'/%3E%3C/svg%3E");
+}
+.portada-centro .portada-org { font-size: 1.5rem; margin-bottom: .6rem; }
+.portada-centro .portada-org strong { font-weight: 600; }
+.portada-centro .portada-desc { color: rgba(255, 255, 255, .85); max-width: 32rem; margin: 0 auto 2.25rem; }
+.btn-arena-lg {
+  background: var(--mv-arena); color: var(--mv-oscuro); font-weight: 600;
+  padding: .8rem 1.9rem; border-radius: .75rem; border: 0;
+}
+.btn-arena-lg:hover { background: #fff; color: var(--mv-oscuro); }
+.btn-vidrio-lg { color: #fff; font-weight: 500; padding: .8rem 1.9rem; border-radius: .75rem; }
+.btn-vidrio-lg:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+/* Botón de sonido del video (esquina inferior derecha) */
+.btn-sonido {
+  position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 3;
+  width: 3rem; height: 3rem; border-radius: 50%; color: #fff;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.btn-sonido:hover { background: rgba(255, 255, 255, .28); transform: scale(1.05); }
+.btn-sonido:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Login y registro: foto a pantalla completa, velo azul profundo y tarjeta de vidrio oscuro */
+.pagina-acceso {
+  font-family: var(--mv-fuente);
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, rgba(3, 22, 32, .35) 0%, rgba(3, 22, 32, .8) 100%),
+    linear-gradient(180deg, rgba(3, 22, 32, .45) 0%, rgba(3, 22, 32, .2) 50%, rgba(3, 22, 32, .7) 100%),
+    var(--foto-fondo, url('/img/portada.jpg')) center / cover no-repeat fixed;
+  color: #fff;
+  display: flex; flex-direction: column;
+}
+.fondo-login    { --foto-fondo: url('/img/login.jpg'); }
+.fondo-registro { --foto-fondo: url('/img/registro.jpg'); }
+
+/* Encabezado mínimo: logo + volver */
+.encabezado-acceso {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 2rem;
+}
+.encabezado-acceso .logo-mv { color: #fff; text-decoration: none; }
+.volver-inicio { color: rgba(255, 255, 255, .8); text-decoration: none; font-size: .9rem; }
+.volver-inicio:hover { color: #fff; }
+
+.caja-acceso { width: 100%; max-width: 420px; margin: auto; padding: 1rem 1rem 3rem; }
+.tarjeta-vidrio {
+  border-radius: 1.5rem; padding: 2.5rem 2.25rem;
+  background: rgba(8, 30, 40, .42);
+  -webkit-backdrop-filter: blur(24px) saturate(120%);
+  backdrop-filter: blur(24px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.tarjeta-vidrio h1 { font-family: var(--mv-serif); font-weight: 700; font-size: 2.1rem; margin-bottom: .4rem; }
+.tarjeta-vidrio .subtitulo { color: rgba(255, 255, 255, .7); margin-bottom: 2rem; }
+.tarjeta-vidrio .form-label { font-size: .85rem; font-weight: 500; color: rgba(255, 255, 255, .85); }
+.tarjeta-vidrio .form-text { color: rgba(255, 255, 255, .6); }
+.campo-vidrio {
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+  color: #fff; border-radius: .75rem; padding: .75rem .95rem;
+}
+.campo-vidrio::placeholder { color: rgba(255, 255, 255, .4); }
+.campo-vidrio:focus {
+  background: rgba(255, 255, 255, .12); color: #fff;
+  border-color: var(--mv-arena); box-shadow: 0 0 0 .2rem rgba(246, 236, 220, .15);
+}
+.btn-arena {
+  background: var(--mv-arena); color: var(--mv-oscuro); font-weight: 600;
+  border-radius: .75rem; padding: .8rem; border: 0; margin-top: .25rem;
+}
+.btn-arena:hover, .btn-arena:focus { background: #fff; color: var(--mv-oscuro); }
+.btn-arena:disabled { background: var(--mv-arena); color: var(--mv-oscuro); opacity: .7; }
+.pie-acceso { color: rgba(255, 255, 255, .75); }
+.pie-acceso a { color: #fff; font-weight: 600; }
+.credito-foto {
+  position: fixed; right: 1.25rem; bottom: 1rem;
+  font-size: .72rem; color: rgba(255, 255, 255, .5);
+}
+.pagina-acceso .alert { border-radius: .75rem; border: 0; font-size: .9rem; }
+.pagina-acceso .alert-danger { background: rgba(220, 53, 69, .8); color: #fff; }
+.pagina-acceso .alert-success { background: rgba(25, 135, 84, .8); color: #fff; }
+
+/* Panel */
+.tarjeta-modulo { transition: transform .15s, box-shadow .15s; text-decoration: none; color: inherit; }
+.tarjeta-modulo:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .08) !important; }
+.tarjeta-modulo .grupo { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--mv-turquesa); }
+
+.logo-mv { font-family: var(--mv-serif); font-weight: 700; font-size: 1.35rem; letter-spacing: -.3px; }

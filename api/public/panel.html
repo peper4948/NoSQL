@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarViva · Panel</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/sitio.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary"></nav>
+
+  <main class="container my-4">
+    <div id="avisoPermiso" class="alert alert-warning d-none" role="alert">
+      No tenés permiso para entrar a ese módulo.
+    </div>
+
+    <div class="mb-4">
+      <h1 class="h3 mb-1">Hola, <span id="nombreUsuario"></span></h1>
+      <p class="text-muted mb-0">Rol: <span class="badge text-bg-primary" id="rolUsuario"></span> · Estos son los módulos a los que tenés acceso.</p>
+    </div>
+
+    <div class="row g-3" id="listaModulos"></div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const sesion = obtenerSesion();
+    if (sesion) {
+      $('#nombreUsuario').text(sesion.usuario.nombre);
+      $('#rolUsuario').text(sesion.usuario.rol);
+
+      if (new URLSearchParams(window.location.search).get('sinPermiso')) {
+        $('#avisoPermiso').removeClass('d-none');
+      }
+
+      sesion.modulos.forEach(function (clave) {
+        const modulo = MODULOS[clave];
+        if (!modulo) return;
+        const tarjeta = $('<a>').addClass('card h-100 shadow-sm tarjeta-modulo').attr('href', modulo.url);
+        const cuerpo = $('<div>').addClass('card-body');
+        cuerpo.append($('<div>').addClass('grupo mb-1').text(modulo.grupo));
+        cuerpo.append($('<div>').addClass('h6 mb-0').text(modulo.nombre));
+        tarjeta.append(cuerpo);
+        $('#listaModulos').append($('<div>').addClass('col-sm-6 col-lg-4').append(tarjeta));
+      });
+
+      // Confirma con el servidor que la cuenta sigue activa y con el mismo rol
+      $.ajax({
+        type: 'GET',
+        url: '/api/auth/perfil',
+        dataType: 'json',
+        success: function (datos) {
+          if (datos.usuario.rol !== sesion.usuario.rol) {
+            // El rol cambió desde que inició sesión: el token tiene el rol viejo, así que debe entrar de nuevo
+            cerrarSesion();
+          }
+        },
+        error: function (xhr) {
+          if (xhr.status === 401) cerrarSesion();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
