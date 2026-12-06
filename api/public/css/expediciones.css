@@ -1,0 +1,118 @@
+/* ===== Proyectos · "Expediciones" (se apoya en tripulacion.css) ===== */
+.pagina-expediciones {
+  --est-activo: #7fe3d6;
+  --est-pausa: #f7d38a;
+  --est-final: #a9b8c4;
+}
+[data-estado="ACTIVO"]     { --est: var(--est-activo); }
+[data-estado="EN_PAUSA"]   { --est: var(--est-pausa); }
+[data-estado="FINALIZADO"] { --est: var(--est-final); }
+
+/* Resumen por estado */
+.resumen-estados { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.4rem; }
+.resumen {
+  display: flex; align-items: baseline; gap: .5rem; padding: .7rem 1.1rem; border-radius: 1rem; color: #fff;
+  background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.resumen::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--est); align-self: center; box-shadow: 0 0 12px var(--est); }
+.resumen-num { font-family: "Fraunces", serif; font-size: 1.6rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.resumen-txt { font-size: .85rem; color: rgba(255, 255, 255, .72); }
+
+/* Rejilla de tarjetas */
+.rejilla-expediciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; padding-bottom: 3rem; }
+.expedicion {
+  all: unset; box-sizing: border-box; display: flex; flex-direction: column; cursor: pointer; overflow: hidden;
+  border-radius: 1.5rem; color: #fff;
+  background: linear-gradient(165deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+  border: 1px solid rgba(255, 255, 255, .18);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 18px 40px rgba(0, 20, 30, .3), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .35s cubic-bezier(.34, 1.36, .64, 1), border-color .2s, box-shadow .3s;
+  animation: entrarTarjeta .5s cubic-bezier(.2, .8, .3, 1) both;
+}
+.expedicion:hover { transform: translateY(-5px); border-color: rgba(255, 255, 255, .35); box-shadow: 0 26px 50px rgba(0, 20, 30, .4), inset 0 1px 0 rgba(255, 255, 255, .3); }
+.expedicion:active { transform: scale(.985); }
+.expedicion:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@keyframes entrarTarjeta { from { opacity: 0; transform: translateY(18px); } }
+
+.expedicion-portada, .ficha-portada {
+  position: relative; height: 150px; background: center / cover no-repeat;
+  background-color: #0c4250;
+}
+.expedicion-portada::after, .ficha-portada::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(4, 30, 40, .55));
+}
+.sin-foto { background-image: radial-gradient(circle at 30% 20%, rgba(127, 227, 214, .45), transparent 55%), linear-gradient(140deg, #0f5866, #0a2f3c) !important; }
+.expedicion-portada .inicial {
+  position: absolute; left: 1.2rem; bottom: .4rem; z-index: 1;
+  font-family: "Fraunces", serif; font-size: 4rem; font-weight: 700; color: rgba(255, 255, 255, .18); line-height: 1;
+}
+.expedicion-portada .pastilla.estado { position: absolute; top: .9rem; right: .9rem; z-index: 1; }
+
+.pagina-expediciones .pastilla.estado {
+  color: #062a33; background: var(--est, rgba(255, 255, 255, .7)); border: 0; font-weight: 700;
+}
+
+.expedicion-cuerpo { display: flex; flex-direction: column; flex: 1; padding: 1.1rem 1.25rem 1.2rem; }
+.expedicion-lugar { margin: 0 0 .3rem; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .62); font-weight: 600; }
+.expedicion-nombre { font-family: "Fraunces", serif; font-size: 1.25rem; font-weight: 600; line-height: 1.25; margin: 0 0 .45rem; }
+.expedicion-desc {
+  margin: 0 0 1rem; font-size: .88rem; color: rgba(255, 255, 255, .75); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.expedicion-pie { margin-top: auto; display: grid; gap: .6rem; }
+.expedicion-meta { font-size: .78rem; color: rgba(255, 255, 255, .6); }
+
+/* Línea de tiempo */
+.tiempo-fechas { display: flex; justify-content: space-between; gap: .5rem; font-size: .76rem; color: rgba(255, 255, 255, .7); margin-bottom: .35rem; font-variant-numeric: tabular-nums; }
+.tiempo-barra { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.tiempo-barra span { display: block; height: 100%; border-radius: inherit; background: var(--est, rgba(255, 255, 255, .6)); box-shadow: 0 0 12px var(--est, transparent); }
+.tiempo-barra span.abierta { background: repeating-linear-gradient(90deg, var(--est, #fff) 0 8px, transparent 8px 14px); opacity: .55; box-shadow: none; }
+
+.vacio-expediciones { grid-column: 1 / -1; text-align: center; color: rgba(255, 255, 255, .75); padding: 4rem 1rem; font-size: 1.05rem; }
+
+/* Mapa */
+.marco-mapa {
+  position: relative; border-radius: 1.6rem; overflow: hidden; margin-bottom: 3rem;
+  border: 1px solid rgba(255, 255, 255, .2); box-shadow: 0 24px 60px rgba(0, 15, 25, .45);
+}
+.marco-mapa iframe { display: block; width: 100%; height: min(74vh, 760px); min-height: 440px; border: 0; background: #061724; }
+.enlace-earth {
+  position: absolute; top: 1rem; right: 4.2rem; padding: .45rem .8rem; border-radius: .8rem; font-size: .8rem;
+  color: #fff; text-decoration: none; background: rgba(6, 30, 40, .6); border: 1px solid rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.enlace-earth:hover { color: #fff; background: rgba(6, 30, 40, .8); }
+
+/* Ficha del proyecto (más ancha que la de usuarios, con portada) */
+.ficha.ficha-expedicion { max-width: 560px; padding: 0; text-align: left; overflow: hidden auto; max-height: calc(100vh - 2rem); }
+.ficha-expedicion .ficha-cerrar { z-index: 2; background: rgba(4, 30, 40, .55); }
+.ficha-expedicion .ficha-portada { height: 170px; }
+.ficha-cuerpo { padding: 1.3rem 1.8rem 1.8rem; }
+.ficha-expedicion .ficha-pastillas { justify-content: flex-start; margin: 0 0 .6rem; }
+.ficha-expedicion .ficha-nombre { font-size: 1.6rem; margin-bottom: .2rem; }
+.ficha-lugar { color: rgba(255, 255, 255, .7); margin: 0 0 .9rem; }
+.ficha-descripcion { line-height: 1.55; color: rgba(255, 255, 255, .88); margin-bottom: 1.1rem; }
+.ficha-expedicion .linea-tiempo { margin-bottom: 1.2rem; }
+.ficha-subtitulo { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); margin: 0 0 .5rem; font-weight: 600; }
+.ficha-objetivos { list-style: none; padding: 0; margin: 0 0 1.1rem; display: grid; gap: .4rem; }
+.ficha-objetivos li { position: relative; padding-left: 1.2rem; font-size: .92rem; line-height: 1.45; }
+.ficha-objetivos li::before { content: ""; position: absolute; left: 0; top: .5em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--est-activo); }
+.ficha-fotos { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.ficha-fotos:empty { display: none; }
+.ficha-fotos a { color: #fff; font-size: .85rem; padding: .35rem .7rem; border-radius: .7rem; background: rgba(255, 255, 255, .1); text-decoration: none; }
+.ficha-fotos a:hover { background: rgba(255, 255, 255, .2); }
+.ficha-expedicion .ficha-datos { grid-template-columns: repeat(3, 1fr); }
+
+@media (max-width: 575.98px) {
+  .ficha-expedicion .ficha-datos { grid-template-columns: 1fr 1fr; }
+  .enlace-earth { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .expedicion { animation: none; transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .expedicion, .resumen { background: rgba(6, 40, 50, .95); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+html[data-lg-rt] .expedicion, html[data-lg-rt] .resumen { background: rgba(6, 40, 50, .95); -webkit-backdrop-filter: none; backdrop-filter: none; }
