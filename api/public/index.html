@@ -8,30 +8,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="/vendor/liquid-glass/liquid-glass.css" rel="stylesheet">
   <link href="/css/sitio.css" rel="stylesheet">
 </head>
 <body class="pagina-inicio">
+  <main class="portada-video">
+    <!-- Video de fondo: mientras carga (o si falla) se ve la imagen del poster -->
+    <video class="video-fondo" data-lg-backdrop-source autoplay muted loop playsinline preload="auto" poster="/img/portada.jpg" aria-hidden="true">
+      <source src="/video/cr1.2.mp4" type="video/mp4">
+    </video>
+    <div class="velo-video" aria-hidden="true"></div>
 
-<main class="portada-video">
-  <!-- Video de fondo: mientras carga (o si falla) se ve la imagen del poster -->
-  <video class="video-fondo" autoplay muted loop playsinline preload="auto" poster="/img/portada.jpg"
-    aria-hidden="true">
-    <source src="/video/cr1.2.mp4" type="video/mp4">
-  </video>
-  <div class="velo-video" aria-hidden="true"></div>
-
-    <button type="button" class="btn-sonido vidrio-oscuro" id="btnSonido" aria-pressed="false" aria-label="Activar sonido del video">
+    <button type="button" class="btn-sonido lg-glass" data-lg-glass="circle" data-lg-preset="media" data-lg-scheme="dark" data-lg-interactive id="btnSonido" aria-pressed="false" aria-label="Activar sonido del video">
       <svg id="iconoSonido" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
     </button>
 
     <div class="portada-centro">
-      <h1>MarViva</h1>
+      <h1>MarViva ·<br>Sistema web<br>con MongoDB</h1>
       <div class="ola ola-clara mx-auto" aria-hidden="true"></div>
       <p class="portada-org"><strong>Fundación MarViva</strong> · Costa Rica</p>
       <p class="portada-desc">Gestión de proyectos, zonas de conservación, voluntariado, reportes y donaciones en un solo lugar.</p>
+      <p class="portada-desc">Nota para el profe: para entrar en una cuenta y revisar el trabajo usar:</p>
+      <p class="portada-desc">correo: carlos.rojas@example.com</p>
+      <p class="portada-desc">contraseña: MarViva2026</p>
       <div class="d-flex flex-wrap justify-content-center gap-2" id="accionesPortada">
         <a href="/login.html" class="btn btn-arena-lg">Iniciar sesión</a>
-        <a href="/registro.html" class="btn btn-vidrio-lg vidrio-oscuro">Crear cuenta</a>
+        <a href="/registro.html" class="btn btn-vidrio-lg lg-glass" data-lg-glass data-lg-preset="media" data-lg-scheme="dark" data-lg-interactive>Crear cuenta</a>
       </div>
     </div>
   </main>
@@ -39,31 +41,21 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="/js/auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass.iife.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass-refraction.iife.js"></script>
+  <script src="/js/glass-init.js"></script>
   <script>
     // Si ya hay sesión, los botones de la portada llevan al panel
     if (obtenerSesion()) {
-      $('#accionesPortada').html('<a href="/panel.html" class="btn btn-arena-lg">Ir a mi panel</a>');
+            $('#accionesPortada').html('<a href="/panel.html" class="btn btn-vidrio-lg lg-glass" data-lg-glass data-lg-preset="media" data-lg-scheme="dark" data-lg-interactive>Ir a mi panel</a>');
     }
 
     const video = document.querySelector('.video-fondo');
 
-    // Intenta reproducir el video. Si el navegador bloquea el autoplay (Brave, Safari),
-    // lo arranca con la primera interacción del visitante: clic, tecla o scroll.
-    function intentarReproducir() {
-      const promesa = video.play();
-      if (promesa) {
-        promesa.catch(function () {
-          $(document).one('click keydown scroll touchstart', function () { video.play(); });
-        });
-      }
-    }
-
+    // Quien pidió "reducir movimiento" en su sistema ve solo la imagen fija
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Quien pidió "reducir movimiento" ve solo la imagen fija
       video.removeAttribute('autoplay');
       video.pause();
-    } else {
-      intentarReproducir();
     }
 
     // Botón de sonido: el video arranca sin sonido (los navegadores no dejan

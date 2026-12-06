@@ -153,12 +153,16 @@ $(function () {
     if (nav.length) {
         // data-tema="claro" o "vidrio" convierte el menú en una barra flotante de vidrio
         const tema = nav.attr('data-tema') || '';
+        // Con tema, el menú es una superficie de Liquid Glass (glass-init.js le aplica la refracción)
         const clases = {
-            claro: 'navbar navbar-expand-lg navbar-light vidrio',
-            vidrio: 'navbar navbar-expand-lg navbar-dark vidrio-oscuro'
+            claro: 'navbar navbar-expand-lg navbar-light lg-glass',
+            vidrio: 'navbar navbar-expand-lg navbar-dark lg-glass'
         };
         nav.attr('class', clases[tema] || 'navbar navbar-expand-lg navbar-dark bg-primary')
             .html(armarMenu(tema));
+        if (clases[tema]) {
+            nav.attr({ 'data-lg-glass': '', 'data-lg-preset': 'control', 'data-lg-scheme': tema === 'vidrio' ? 'dark' : 'light' });
+        }
     }
     $(document).on('click', '#btnCerrarSesion', cerrarSesion);
 });

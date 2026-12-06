@@ -31,8 +31,9 @@ body { background-color: #f8f9fa; }
 /* Menú flotante de vidrio (inicio, login y registro) */
 .menu-flotante { position: absolute; top: 1rem; left: 0; right: 0; z-index: 10; padding: 0 1rem; }
 .menu-flotante .navbar {
-  max-width: 1140px; margin: 0 auto; border-radius: 1rem; padding: .55rem 1.1rem;
+  max-width: 1140px; margin: 0 auto; border-radius: 1.4rem; --lg-radius: 1.4rem; padding: .55rem 1.1rem;
 }
+.menu-flotante .navbar .nav-link, .menu-flotante .navbar .navbar-brand, .menu-flotante .navbar-text { text-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
 .portada-video {
   position: relative; min-height: 100vh; overflow: hidden;
   display: flex; align-items: center; justify-content: center;
@@ -65,33 +66,42 @@ body { background-color: #f8f9fa; }
 .portada-centro .portada-org { font-size: 1.5rem; margin-bottom: .6rem; }
 .portada-centro .portada-org strong { font-weight: 600; }
 .portada-centro .portada-desc { color: rgba(255, 255, 255, .85); max-width: 32rem; margin: 0 auto 2.25rem; }
-.btn-arena-lg {
+.btn-arena-lg { border-radius: 999px !important; min-height: 44px;
+
   background: var(--mv-arena); color: var(--mv-oscuro); font-weight: 600;
   padding: .8rem 1.9rem; border-radius: .75rem; border: 0;
 }
 .btn-arena-lg:hover { background: #fff; color: var(--mv-oscuro); }
-.btn-vidrio-lg { color: #fff; font-weight: 500; padding: .8rem 1.9rem; border-radius: .75rem; }
-.btn-vidrio-lg:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+.btn-vidrio-lg {
+  color: #fff; font-weight: 600; padding: .8rem 1.9rem; border: 0;
+  --lg-radius: 999px; border-radius: 999px; min-height: 44px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+.btn-vidrio-lg:hover { color: #fff; }
 /* Botón de sonido del video (esquina inferior derecha) */
 .btn-sonido {
   position: absolute; right: 1.5rem; bottom: 1.5rem; z-index: 3;
-  width: 3rem; height: 3rem; border-radius: 50%; color: #fff;
+  width: 3rem; height: 3rem; border-radius: 50%; --lg-radius: 50%; color: #fff; border: 0;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  transition: background .15s, transform .15s;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .4));
 }
-.btn-sonido:hover { background: rgba(255, 255, 255, .28); transform: scale(1.05); }
 .btn-sonido:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* Login y registro: foto a pantalla completa, velo azul profundo y tarjeta de vidrio oscuro */
+/* Login y registro: foto a pantalla completa (escena del vidrio), velo azul profundo y hoja de Liquid Glass */
 .pagina-acceso {
   font-family: var(--mv-fuente);
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, rgba(3, 22, 32, .35) 0%, rgba(3, 22, 32, .8) 100%),
-    linear-gradient(180deg, rgba(3, 22, 32, .45) 0%, rgba(3, 22, 32, .2) 50%, rgba(3, 22, 32, .7) 100%),
-    var(--foto-fondo, url('/img/portada.jpg')) center / cover no-repeat fixed;
+  background: #06222b;
   color: #fff;
   display: flex; flex-direction: column;
+  position: relative;
+}
+.fondo-acceso-img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.velo-acceso {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, rgba(3, 22, 32, .35) 0%, rgba(3, 22, 32, .8) 100%),
+    linear-gradient(180deg, rgba(3, 22, 32, .45) 0%, rgba(3, 22, 32, .2) 50%, rgba(3, 22, 32, .7) 100%);
 }
 .fondo-login    { --foto-fondo: url('/img/login.jpg'); }
 .fondo-registro { --foto-fondo: url('/img/registro.jpg'); }
@@ -102,17 +112,18 @@ body { background-color: #f8f9fa; }
   padding: 1.5rem 2rem;
 }
 .encabezado-acceso .logo-mv { color: #fff; text-decoration: none; }
-.volver-inicio { color: rgba(255, 255, 255, .8); text-decoration: none; font-size: .9rem; }
+.volver-inicio {
+  color: #fff; text-decoration: none; font-size: .9rem; font-weight: 500;
+  padding: .55rem 1.1rem; min-height: 44px; display: inline-flex; align-items: center;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
 .volver-inicio:hover { color: #fff; }
 
 .caja-acceso { width: 100%; max-width: 420px; margin: auto; padding: 1rem 1rem 3rem; }
 .tarjeta-vidrio {
-  border-radius: 1.5rem; padding: 2.5rem 2.25rem;
-  background: rgba(8, 30, 40, .42);
-  -webkit-backdrop-filter: blur(24px) saturate(120%);
-  backdrop-filter: blur(24px) saturate(120%);
-  border: 1px solid rgba(255, 255, 255, .14);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+  border-radius: 1.75rem; padding: 2.5rem 2.25rem;
+  --lg-radius: 1.75rem; /* forma de la hoja de vidrio */
+  color: #fff;
 }
 .tarjeta-vidrio h1 { font-family: var(--mv-serif); font-weight: 700; font-size: 2.1rem; margin-bottom: .4rem; }
 .tarjeta-vidrio .subtitulo { color: rgba(255, 255, 255, .7); margin-bottom: 2rem; }
@@ -149,3 +160,66 @@ body { background-color: #f8f9fa; }
 .tarjeta-modulo .grupo { font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--mv-turquesa); }
 
 .logo-mv { font-family: var(--mv-serif); font-weight: 700; font-size: 1.35rem; letter-spacing: -.3px; }
+
+/* ===== Formularios de login y registro en estilo Liquid Glass (CSS) =====
+   Van dentro de la tarjeta de vidrio, así que no usan el motor WebGL
+   (vidrio sobre vidrio no se puede): imitan el material con capas de brillo. */
+.tarjeta-vidrio .campo-vidrio {
+  border-radius: 999px; padding: .8rem 1.2rem; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .04) 100%);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),      /* brillo del borde superior */
+    inset 0 -1px 0 rgba(255, 255, 255, .06),
+    inset 0 6px 14px rgba(0, 0, 0, .18);         /* profundidad: el campo se ve hundido */
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.tarjeta-vidrio .campo-vidrio:hover { border-color: rgba(255, 255, 255, .34); }
+.tarjeta-vidrio .campo-vidrio:focus {
+  color: #fff; outline: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .08) 100%);
+  border-color: rgba(255, 255, 255, .6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .4),
+    inset 0 6px 14px rgba(0, 0, 0, .12),
+    0 0 0 4px rgba(255, 255, 255, .12),          /* halo */
+    0 0 24px rgba(159, 240, 230, .25);
+}
+.tarjeta-vidrio .form-label { padding-left: .9rem; }
+.tarjeta-vidrio .form-text { padding-left: .9rem; }
+
+.tarjeta-vidrio .btn-arena {
+  position: relative; overflow: hidden;
+  border-radius: 999px; padding: .85rem; min-height: 48px;
+  color: #fff; font-weight: 600; letter-spacing: .01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .30) 0%, rgba(255, 255, 255, .12) 55%, rgba(255, 255, 255, .18) 100%);
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .7),       /* reflejo superior */
+    inset 0 -2px 6px rgba(255, 255, 255, .12),
+    0 8px 24px rgba(0, 0, 0, .25);
+  transition: transform .25s cubic-bezier(.34, 1.36, .64, 1), background .2s ease, box-shadow .2s ease;
+}
+/* Destello que cruza el botón al pasar el mouse */
+.tarjeta-vidrio .btn-arena::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-18deg); transition: left .6s ease; pointer-events: none;
+}
+.tarjeta-vidrio .btn-arena:hover, .tarjeta-vidrio .btn-arena:focus-visible {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .40) 0%, rgba(255, 255, 255, .18) 55%, rgba(255, 255, 255, .26) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -2px 6px rgba(255, 255, 255, .16), 0 10px 30px rgba(0, 0, 0, .3), 0 0 0 4px rgba(255, 255, 255, .1);
+}
+.tarjeta-vidrio .btn-arena:hover::after { left: 120%; }
+.tarjeta-vidrio .btn-arena:active { transform: scale(.97); }
+.tarjeta-vidrio .btn-arena:disabled { color: #fff; opacity: .65; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-vidrio .btn-arena, .tarjeta-vidrio .btn-arena::after { transition: none; }
+  .tarjeta-vidrio .btn-arena:active { transform: none; }
+}
+/* "Reducir transparencia" o "aumentar contraste": campos y botón opacos */
+html[data-lg-rt] .tarjeta-vidrio .campo-vidrio, html[data-lg-ic] .tarjeta-vidrio .campo-vidrio { background: #0c3340; }
+html[data-lg-rt] .tarjeta-vidrio .btn-arena, html[data-lg-ic] .tarjeta-vidrio .btn-arena { background: var(--mv-arena); color: var(--mv-oscuro); text-shadow: none; }
