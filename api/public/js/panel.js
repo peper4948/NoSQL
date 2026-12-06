@@ -95,7 +95,8 @@
         $('#tarjetaMapa').removeClass('d-none').addClass('aparece').css('animation-delay', '200ms');
         $('#mapaEtiqueta').text(fuenteMapa.etiqueta);
         $('#mapaTitulo').text(fuenteMapa.titulo);
-        $('#mapaEnlace').attr('href', MODULOS[fuenteMapa.clave].url);
+        // La flecha abre MarViva Earth, el visor 3D con todos los registros georreferenciados
+        $('#mapaEnlace').attr({ href: '/earth/', 'aria-label': 'Abrir MarViva Earth (mapa 3D)', title: 'Abrir MarViva Earth' });
     }
 
     // Pinta los grupos de módulos

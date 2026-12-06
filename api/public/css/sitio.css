@@ -223,3 +223,16 @@ body { background-color: #f8f9fa; }
 /* "Reducir transparencia" o "aumentar contraste": campos y botón opacos */
 html[data-lg-rt] .tarjeta-vidrio .campo-vidrio, html[data-lg-ic] .tarjeta-vidrio .campo-vidrio { background: #0c3340; }
 html[data-lg-rt] .tarjeta-vidrio .btn-arena, html[data-lg-ic] .tarjeta-vidrio .btn-arena { background: var(--mv-arena); color: var(--mv-oscuro); text-shadow: none; }
+
+/* ===== Escena de agua compartida (panel y módulos con fondo de mar) ===== */
+.escena-fondo {
+  position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(160deg, #06303d 0%, #0b5563 55%, #13808a 100%); /* respaldo sin WebGL */
+}
+.escena-fondo .capa-agua, .escena-fondo .capa-burbujas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.escena-fondo .velo-escena {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(3, 26, 36, .45) 0%, rgba(3, 26, 36, .1) 70%),
+    linear-gradient(180deg, transparent 0%, rgba(3, 26, 36, .35) 45%, rgba(3, 26, 36, .6) 100%);
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
+  <title>MarViva Earth · Costa Rica</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.138.0/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="earth.css">
+  <script>
+    // MarViva Earth es una página interna: sin sesión válida se va al login
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('marviva_sesion'));
+        var exp = s && s.token ? JSON.parse(atob(s.token.split('.')[1])).exp : 0;
+        if (exp * 1000 > Date.now()) return;
+      } catch (e) {}
+      window.location.replace('/login.html?volver=' + encodeURIComponent('/earth/'));
+    })();
+  </script>
+  <script type="module" src="earth.js"></script>
+</head>
+<body class="earth">
+  <main id="atlas" aria-label="MarViva Earth">
+    <div id="map" aria-label="Mapa satelital de Costa Rica"></div>
+    <header class="earth-header">
+      <a class="earth-brand mv-brand mv-glass" href="/panel.html" title="Volver al panel"><span class="mv-symbol" aria-hidden="true">≈</span><span>MarViva <strong>Earth</strong></span></a>
+      <div class="earth-header-actions">
+        <button id="catalog-toggle" class="mv-tool" type="button" aria-controls="catalog" aria-expanded="true" title="Mostrar u ocultar el catálogo">☰ <span>Catálogo</span></button>
+        <button id="earth-theme" class="mv-tool" type="button" title="Cambiar tema">☀ Claro</button>
+      </div>
+    </header>
+
+    <aside id="catalog" class="earth-panel earth-catalog mv-glass" aria-labelledby="catalog-heading">
+      <header class="earth-panel-heading">
+        <div><p class="mv-eyebrow">Costa Rica</p><h1 id="catalog-heading">Explorar</h1></div>
+        <span class="earth-icon" aria-hidden="true">◎</span>
+      </header>
+      <div class="earth-catalog-scroll">
+        <label for="search">Buscar registros</label>
+        <input id="search" type="search" placeholder="Nombre, descripción o provincia">
+        <label for="province">Provincia</label>
+        <select id="province"><option value="">Todas las provincias</option></select>
+        <details open class="earth-disclosure">
+          <summary>Capas del mapa</summary>
+          <div id="layers" aria-label="Capas disponibles"></div>
+          <p class="earth-status">El número junto a un punto indica cuántos registros visibles comparten esa ubicación.</p>
+        </details>
+
+        <details class="earth-disclosure earth-modules">
+          <summary>Módulos de gestión</summary>
+          <nav aria-label="Módulos de MarViva"><ul class="mv-directory">
+<li><a href="../pepe/usuarios.html">Usuarios<span aria-hidden="true">↗</span></a></li>
+<li><a href="../pepe/proyectos.html">Proyectos<span aria-hidden="true">↗</span></a></li>
+<li><a href="../pepe/avancesProyecto.html">Avances de proyecto<span aria-hidden="true">↗</span></a></li>
+<li><a href="../Josu%C3%A9/zonasConservacion.html">Zonas de conservación<span aria-hidden="true">↗</span></a></li>
+<li><a href="../Josu%C3%A9/observacionesEspecies.html">Observaciones de especies<span aria-hidden="true">↗</span></a></li>
+<li><a href="../Josu%C3%A9/registrosResiduos.html">Registros de residuos<span aria-hidden="true">↗</span></a></li>
+<li><a href="../dereck/reportesCampo.html">Reportes de campo<span aria-hidden="true">↗</span></a></li>
+<li><a href="../dereck/reportesCiudadanos.html">Reportes ciudadanos<span aria-hidden="true">↗</span></a></li>
+<li><a href="../dereck/donantes.html">Donantes<span aria-hidden="true">↗</span></a></li>
+<li><a href="../jime/actividades.html">Actividades<span aria-hidden="true">↗</span></a></li>
+<li><a href="../jime/inscripciones.html">Inscripciones<span aria-hidden="true">↗</span></a></li>
+<li><a href="../jime/alianzas.html">Alianzas<span aria-hidden="true">↗</span></a></li>
+          </ul></nav>
+        </details>
+        <section aria-labelledby="results-heading" class="earth-results">
+          <div class="earth-row"><h2 id="results-heading">Registros</h2><span id="count" class="earth-count" hidden></span></div>
+          <p id="data-status" class="earth-status" role="status">Cargando capas…</p>
+          <div id="loading" class="mv-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+          <button id="retry" class="mv-tool" type="button" hidden>Reintentar capas</button>
+          <details id="pending" class="earth-disclosure" hidden>
+            <summary id="pending-label">Pendientes de georreferenciación</summary>
+            <ul id="unmapped" class="earth-records"></ul>
+            <button id="more-unmapped" class="mv-tool" type="button" hidden></button>
+          </details>
+          <ul id="mapped" class="earth-records"></ul>
+          <button id="more-mapped" class="mv-tool" type="button" hidden></button>
+
+        </section>
+
+      </div>
+    </aside>
+
+    <aside id="context" class="earth-panel earth-context mv-glass" aria-labelledby="context-title" hidden>
+      <header class="earth-panel-heading">
+        <p class="mv-eyebrow" id="context-type"></p>
+        <button id="close-context" class="mv-tool earth-square" type="button" aria-label="Cerrar ficha" title="Cerrar ficha">×</button>
+      </header>
+      <h2 id="context-title" tabindex="-1"></h2>
+      <p id="context-location" class="earth-location"></p>
+      <p id="context-description"></p>
+      <dl id="context-fields"></dl>
+      <details id="at-location" class="earth-disclosure" open hidden>
+        <summary id="at-location-title">En esta ubicación</summary>
+        <ul id="at-location-items" class="earth-records"></ul>
+      </details>
+      <details id="related" class="earth-disclosure" open hidden><summary>Registros relacionados</summary><ul id="related-items" class="earth-records"></ul></details>
+    </aside>
+
+    <nav class="earth-controls" aria-label="Controles del mapa">
+      <button class="mv-tool earth-square" id="north" type="button" aria-label="Orientar al norte" title="Orientar al norte" disabled><span id="compass" aria-hidden="true">▴</span><small aria-hidden="true">N</small></button>
+      <button class="mv-tool earth-square" id="home" type="button" aria-label="Volver a la vista nacional" title="Vista nacional" disabled>⌂</button>
+      <div class="earth-zoom">
+        <button class="mv-tool earth-square" id="zoom-in" type="button" aria-label="Acercar" title="Acercar" disabled>+</button>
+        <button class="mv-tool earth-square" id="zoom-out" type="button" aria-label="Alejar" title="Alejar" disabled>−</button>
+      </div>
+      <button class="mv-tool earth-square" id="mode" type="button" aria-label="Cambiar a vista 2D" title="Cambiar a vista 2D" disabled>2D</button>
+      <button class="mv-tool earth-square" id="cartography" type="button" aria-label="Cartografía y calidad" title="Cartografía y calidad" aria-haspopup="dialog" disabled>◫</button>
+      <button class="mv-tool earth-square" id="ion-settings" type="button" aria-label="Configurar Cesium ion" title="Configurar Cesium ion" disabled><span aria-hidden="true">⚙</span></button>
+      <button class="mv-tool earth-square" id="fullscreen" type="button" aria-label="Activar pantalla completa" title="Pantalla completa" hidden>⛶</button>
+    </nav>
+
+    <nav class="earth-camera mv-glass" aria-label="Perspectiva de cámara">
+      <div class="earth-camera-group" role="group" aria-label="Inclinación">
+        <span class="earth-camera-label">Inclinación</span>
+        <button id="tilt-down" class="mv-tool" type="button" aria-label="Inclinar hacia el suelo" title="Inclinar hacia el suelo" data-earth-3d disabled>↓</button>
+        <button id="tilt-up" class="mv-tool" type="button" aria-label="Inclinar hacia el horizonte" title="Inclinar hacia el horizonte" data-earth-3d disabled>↑</button>
+      </div>
+      <div class="earth-camera-group" role="group" aria-label="Rotación">
+        <span class="earth-camera-label">Giro</span>
+        <button id="turn-left" class="mv-tool" type="button" aria-label="Girar a la izquierda" title="Girar a la izquierda" data-earth-3d disabled>↶</button>
+        <button id="turn-right" class="mv-tool" type="button" aria-label="Girar a la derecha" title="Girar a la derecha" data-earth-3d disabled>↷</button>
+      </div>
+      <button id="perspective" class="mv-tool earth-view" type="button" data-earth-3d disabled>Vista aérea</button>
+      <label class="visually-hidden" for="volar-zona">Volar a una zona de conservación</label>
+      <select id="volar-zona" class="mv-primary earth-view earth-volar" title="Volar a una zona de conservación" disabled>
+        <option value="">Volar a…</option>
+      </select>
+    </nav>
+
+    <dialog id="cartography-dialog" class="earth-settings mv-glass" aria-labelledby="cartography-title">
+      <header class="earth-panel-heading">
+        <h2 id="cartography-title">Cartografía y calidad</h2>
+        <button class="mv-tool earth-square" type="button" id="cartography-close" aria-label="Cerrar cartografía">×</button>
+      </header>
+      <div class="earth-setting">
+        <label for="render-profile">Perfil gráfico</label>
+        <select id="render-profile">
+          <option value="rendimiento">Rendimiento</option>
+          <option value="equilibrado" selected>Equilibrado</option>
+          <option value="ultra">Ultra</option>
+        </select>
+        <p id="render-info" role="status"></p>
+      </div>
+      <div class="earth-setting">
+        <label for="base-imagery">Imágenes base</label>
+        <select id="base-imagery"></select>
+        <p id="base-info"></p>
+        <a id="base-source" target="_blank" rel="noopener noreferrer">Consultar fuente ↗</a>
+        <p id="base-error" role="status" hidden></p>
+        <button id="retry-imagery" class="mv-tool" type="button" hidden>Reintentar imágenes</button>
+      </div>
+      <div class="earth-setting" id="base-opacity-setting" hidden>
+        <label for="base-opacity">Opacidad del IGN <output id="base-opacity-value" for="base-opacity">100 %</output></label>
+        <input id="base-opacity" type="range" min="0" max="100" value="100">
+      </div>
+    </dialog>
+
+    <dialog id="ion-dialog" class="earth-settings mv-glass" aria-labelledby="ion-heading">
+      <header class="earth-panel-heading">
+        <h2 id="ion-heading">Relieve de Cesium ion</h2>
+        <button id="ion-close" class="mv-tool earth-square" type="button" aria-label="Cerrar configuración">×</button>
+      </header>
+      <p>Usa un token público con acceso de lectura a Cesium World Terrain. Se guarda en este navegador.</p>
+      <form id="ion-form" autocomplete="off">
+        <label for="ion-token">Token de acceso</label>
+        <input id="ion-token" type="password" required spellcheck="false" autocapitalize="off" autofocus>
+        <p id="ion-feedback" role="status"></p>
+        <div class="earth-settings-actions">
+          <button id="ion-apply" class="mv-primary" type="submit">Activar relieve</button>
+          <button id="ion-remove" class="mv-tool" type="button">Quitar token</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p id="map-status" class="earth-map-status mv-glass" role="status">Cargando el mapa satelital…</p>
+    <footer class="earth-telemetry mv-glass" aria-label="Telemetría del mapa">
+      <span id="coordinates">Latitud / Longitud —</span>
+      <span id="altitude">Altura —</span>
+      <span id="pitch" title="Ángulo bajo el horizonte">Inclinación —</span>
+    </footer>
+  </main>
+  <noscript>Activa JavaScript para abrir el mapa.</noscript>
+</body>
+</html>

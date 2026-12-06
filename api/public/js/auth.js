@@ -119,6 +119,7 @@ function armarMenu(tema) {
         });
 
         enlaces += '<li class="nav-item"><a class="nav-link' + (rutaActual === '/panel.html' ? ' active' : '') + '" href="/panel.html">Panel</a></li>';
+        enlaces += '<li class="nav-item"><a class="nav-link' + (rutaActual.indexOf('/earth/') === 0 ? ' active' : '') + '" href="/earth/">MarViva Earth</a></li>';
         Object.keys(grupos).forEach(function (grupo) {
             const activo = grupos[grupo].includes(moduloActual);
             enlaces += '<li class="nav-item dropdown">' +
