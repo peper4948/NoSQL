@@ -12,40 +12,28 @@ export const layers = {
 export function normalize(value) {
   return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
 }
-
-// Sesión de MarViva (la guarda el login en localStorage). La API exige el token.
 function readSession() {
-  try {
-    const session = JSON.parse(localStorage.getItem('marviva_sesion'));
-    if (!session?.token) return null;
-    const payload = JSON.parse(atob(session.token.split('.')[1]));
-    return payload.exp * 1000 > Date.now() ? session : null;
-  } catch {
-    return null;
-  }
+  try { return JSON.parse(localStorage.getItem('marviva_sesion')); } catch { return null; }
 }
-
 export async function fetchLayer(key) {
   const session = readSession();
-  if (!session) {
-    window.location.replace('/login.html?volver=' + encodeURIComponent('/earth/'));
-    return [];
-  }
-  // Capas de módulos a los que el rol no tiene acceso: se dejan vacías sin pedirlas
-  if (Array.isArray(session.modulos) && !session.modulos.includes(key)) return [];
-
+  // Si el rol no tiene permiso para ese módulo, no se pide la capa
+  if (session?.modulos && !session.modulos.includes(key)) return [];
   const response = await fetch('/api/' + key, {
     method: 'GET',
-    headers: { Accept: 'application/json', Authorization: 'Bearer ' + session.token },
+    headers: {
+      Accept: 'application/json',
+      Authorization: 'Bearer ' + (session?.token ?? '')
+    },
     signal: AbortSignal.timeout(12000)
   });
   if (response.status === 401) {
-    window.location.replace('/login.html?volver=' + encodeURIComponent('/earth/'));
+    window.top.location.href = '/login.html?volver=' + encodeURIComponent('/earth/');
     return [];
   }
   if (response.status === 403) return [];
   const body = await response.json();
-  if (response.status === 404 && body?.mensaje === layers[key].empty && layers[key].empty) return [];
+  if (response.status === 404) return [];
   if (!response.ok || !Array.isArray(body)) throw new Error('Respuesta inesperada de la API');
   return body.filter(row => row && typeof row === 'object' && !Array.isArray(row));
 }
