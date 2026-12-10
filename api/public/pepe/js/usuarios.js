@@ -1,7 +1,4 @@
-// =====================================================
-// usuarios.js — "La tripulación": usuarios como burbujas agrupadas por rol.
-// Tocar una burbuja abre su ficha. CRUD completo contra /api/usuarios.
-// =====================================================
+
 const URL_API = '/api/usuarios';
 const modalFormulario = new bootstrap.Modal(document.getElementById('modalFormulario'));
 const modalEliminar = new bootstrap.Modal(document.getElementById('modalEliminar'));
