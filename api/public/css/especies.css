@@ -1,0 +1,53 @@
+/* ===== Observación de especies · censo + diario ===== */
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.8rem; }
+.cifra { padding: 1.1rem 1.4rem; display: flex; align-items: baseline; gap: .6rem; }
+.cifra-num { font-family: "Fraunces", serif; font-size: 2.4rem; font-weight: 700; line-height: 1; color: #7fe3d6; font-variant-numeric: tabular-nums; }
+.cifra-txt { color: rgba(255, 255, 255, .72); font-size: .9rem; }
+
+.subtitulo-seccion { font-family: "Fraunces", serif; font-size: 1.35rem; color: #fff; margin: 0 0 .8rem; }
+
+.censo { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1rem; margin-bottom: 1.8rem; }
+.censo > .vacio-modulo { grid-column: 1 / -1; }
+.tarjeta-especie {
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; gap: .35rem;
+  padding: 1.2rem 1.3rem 1.1rem; border-radius: 1.4rem; color: #fff;
+  background: rgba(5, 34, 44, .84); border: 1px solid rgba(127, 227, 214, .14); box-shadow: 0 18px 44px rgba(0, 12, 20, .35);
+  transition: transform .3s cubic-bezier(.34, 1.36, .64, 1), border-color .2s;
+}
+.tarjeta-especie:hover { transform: translateY(-4px); border-color: rgba(127, 227, 214, .4); }
+.tarjeta-especie:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.tarjeta-especie.sel { border-color: #f6ecdc; box-shadow: 0 0 0 2px rgba(246, 236, 220, .45), 0 18px 44px rgba(0, 12, 20, .35); }
+.puesto { position: absolute; top: 1rem; right: 1.1rem; font-size: .78rem; font-weight: 700; color: rgba(255, 255, 255, .45); }
+.especie-nombre { font-family: "Fraunces", serif; font-size: 1.2rem; font-weight: 600; padding-right: 2rem; }
+.especie-total { font-family: "Fraunces", serif; font-size: 2.3rem; font-weight: 700; line-height: 1.05; color: #7fe3d6; font-variant-numeric: tabular-nums; }
+.tarjeta-especie.sel .especie-total { color: #f6ecdc; }
+.especie-total small { font-family: "Plus Jakarta Sans", sans-serif; font-size: .8rem; font-weight: 500; color: rgba(255, 255, 255, .6); }
+.especie-barra { height: 5px; border-radius: 5px; background: rgba(255, 255, 255, .1); overflow: hidden; margin: .25rem 0 .2rem; }
+.especie-barra span { display: block; height: 100%; border-radius: inherit; background: #7fe3d6; box-shadow: 0 0 10px #7fe3d6; }
+.especie-meta { font-size: .78rem; color: rgba(255, 255, 255, .7); }
+.especie-prov { font-size: .74rem; color: rgba(255, 255, 255, .5); }
+
+/* Diario */
+.diario { margin-bottom: 3rem; }
+.lista-diario { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .2rem; }
+.entrada { display: grid; grid-template-columns: 62px 1fr auto; gap: 1rem; align-items: start; padding: .9rem .4rem; border-top: 1px solid rgba(255, 255, 255, .07); }
+.entrada:first-child { border-top: 0; }
+.entrada-fecha { display: grid; justify-items: center; padding: .45rem 0; border-radius: .9rem; background: rgba(127, 227, 214, .1); }
+.entrada-fecha .dia { font-family: "Fraunces", serif; font-size: 1.45rem; font-weight: 700; line-height: 1; }
+.entrada-fecha .mes { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(255, 255, 255, .65); }
+.entrada-titulo { display: flex; align-items: baseline; gap: .6rem; }
+.entrada-titulo strong { font-size: 1rem; }
+.cantidad { font-weight: 700; color: #7fe3d6; }
+.entrada-desc { margin: .15rem 0 .2rem; color: rgba(255, 255, 255, .85); font-size: .92rem; }
+.entrada-acciones { display: flex; gap: .4rem; }
+
+/* Contador del formulario */
+.contador-form { display: flex; gap: .4rem; align-items: center; }
+.contador-form input { text-align: center; }
+.contador-form .btn-ficha.chico { min-width: 44px; min-height: 44px; padding: 0; }
+
+@media (max-width: 767.98px) {
+  .cifras { grid-template-columns: 1fr; }
+  .entrada { grid-template-columns: 56px 1fr; }
+  .entrada-acciones { grid-column: 2; }
+}

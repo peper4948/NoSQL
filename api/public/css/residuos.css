@@ -1,0 +1,45 @@
+/* ===== Registros de residuos · báscula + recolecciones ===== */
+.rejilla-bascula { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.2rem; margin-bottom: 1.8rem; }
+.total { display: flex; align-items: baseline; gap: .5rem; margin: .3rem 0 .2rem; }
+.total span { font-family: "Fraunces", serif; font-size: 4.2rem; font-weight: 700; line-height: 1; color: #7fe3d6; font-variant-numeric: tabular-nums; }
+.total small { font-size: 1.3rem; color: rgba(255, 255, 255, .7); }
+
+.composicion { display: flex; gap: 3px; height: 16px; border-radius: 10px; overflow: hidden; background: rgba(255, 255, 255, .08); margin-bottom: 1rem; }
+.composicion span { flex-basis: 0; min-width: 4px; transition: opacity .25s, flex-grow .6s cubic-bezier(.2, .8, .3, 1); }
+.composicion span.apagado { opacity: .22; }
+.leyenda-tipos, .tipos-rapidos { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tipos-rapidos { margin-bottom: .6rem; }
+
+/* Kilos por mes */
+.meses { display: flex; align-items: flex-end; gap: .6rem; height: 230px; margin-top: 1rem; }
+.mes { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; height: 100%; }
+.mes-kg { font-size: .72rem; color: rgba(255, 255, 255, .75); font-variant-numeric: tabular-nums; min-height: 1em; }
+.mes-barra { flex: 1; width: 100%; max-width: 46px; display: flex; align-items: flex-end; border-radius: .6rem; background: rgba(255, 255, 255, .05); overflow: hidden; }
+.mes-barra span { display: block; width: 100%; border-radius: .6rem .6rem 0 0; background: linear-gradient(180deg, #7fe3d6, #1a8a92); transition: height .8s cubic-bezier(.2, .8, .3, 1); }
+.mes-nombre { font-size: .72rem; color: rgba(255, 255, 255, .6); text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+
+.subtitulo-seccion { font-family: "Fraunces", serif; font-size: 1.35rem; color: #fff; margin: 0 0 .8rem; }
+
+/* Tickets (como el recibo de una báscula) */
+.tickets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; margin-bottom: 3rem; }
+.tickets > .vacio-modulo { grid-column: 1 / -1; }
+.ticket {
+  position: relative; padding: 1.2rem 1.3rem 1rem; color: #fff; border-radius: 1.2rem;
+  background: rgba(5, 34, 44, .86); border: 1px solid rgba(127, 227, 214, .14); box-shadow: 0 18px 44px rgba(0, 12, 20, .35);
+  border-top: 4px solid var(--c);
+  display: flex; flex-direction: column;
+}
+.ticket-kg { font-family: "Fraunces", serif; font-size: 2.2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ticket-kg small { font-family: "Plus Jakarta Sans", sans-serif; font-size: .9rem; font-weight: 500; color: rgba(255, 255, 255, .65); }
+.ticket-tipo { display: flex; align-items: center; gap: .45rem; margin: .4rem 0 .3rem; font-weight: 600; color: var(--c); }
+.ticket-desc { margin: 0 0 .7rem; color: rgba(255, 255, 255, .85); font-size: .9rem; }
+.ticket-datos { display: grid; grid-template-columns: auto 1fr; gap: .25rem .8rem; margin: 0 0 1rem; font-size: .8rem; }
+.ticket-datos dt { color: rgba(255, 255, 255, .55); font-weight: 500; }
+.ticket-datos dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.ticket-pie { margin-top: auto; padding-top: .8rem; border-top: 1px dashed rgba(255, 255, 255, .18); /* corte, como papel de recibo */
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+
+.campo-kg { font-family: "Fraunces", serif; font-size: 1.3rem; font-weight: 700; }
+
+@media (max-width: 991.98px) { .rejilla-bascula { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .composicion span, .mes-barra span { transition: none; } }

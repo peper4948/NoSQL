@@ -1,0 +1,50 @@
+/* =====================================================
+   modulos.css — piezas comunes de Zonas, Especies y Residuos
+   (se apoya en sitio.css y tripulacion.css)
+   Liquid Glass solo en navegación y controles: menú, filtro segmentado y botón principal.
+   El contenido va en superficies sólidas: nunca vidrio sobre contenido ni vidrio sobre vidrio.
+   ===================================================== */
+
+.solido {
+  border-radius: 1.5rem; color: #fff;
+  background: rgba(5, 34, 44, .84);
+  border: 1px solid rgba(127, 227, 214, .14);
+  box-shadow: 0 18px 44px rgba(0, 12, 20, .35);
+}
+.solido.pad { padding: 1.4rem 1.6rem; }
+.eti { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6); font-weight: 600; }
+.titulo-caja { font-family: "Fraunces", serif; font-size: 1.4rem; font-weight: 600; margin: .2rem 0 .4rem; }
+.tenue { color: rgba(255, 255, 255, .65); }
+
+/* Filtro segmentado de vidrio */
+.filtro-vidrio { border-radius: 999px; --lg-text: #fff; --lg-text-2: rgba(255, 255, 255, .72); color: #fff; }
+.filtro-vidrio button { min-height: 44px; color: var(--lg-text-2); font-family: "Plus Jakarta Sans", system-ui, sans-serif; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+.filtro-vidrio button[aria-checked="true"] { color: #fff; }
+.filtro-vidrio button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.filtro-vidrio .lg-pill { background: rgba(255, 255, 255, .2); box-shadow: inset 0 .5px 0 rgba(255, 255, 255, .6); }
+
+/* Botones pequeños dentro del contenido (no son vidrio) */
+.accion-mini { all: unset; cursor: pointer; font-size: .78rem; padding: .3rem .7rem; border-radius: .6rem; color: rgba(255, 255, 255, .85); border: 1px solid rgba(255, 255, 255, .2); }
+.accion-mini:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.accion-mini.peligro:hover { background: rgba(190, 40, 55, .6); }
+.accion-mini:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.acciones-fila { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.acciones-fila .btn-ficha { flex: 1; }
+
+/* Chips de contenido (filtran, pero son parte del contenido: sin vidrio) */
+.chip-sol { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; padding: .4rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: rgba(255, 255, 255, .85); }
+.chip-sol:hover { background: rgba(255, 255, 255, .14); }
+.chip-sol[aria-pressed="true"] { background: #f6ecdc; color: #0b3d4a; border-color: #f6ecdc; font-weight: 600; }
+.chip-sol:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.punto-color { width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); }
+
+/* Formularios: hoja sólida (aparece encima del menú de vidrio) */
+.modal-vidrio .modal-content { background: rgba(6, 38, 48, .97) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.modal-vidrio .form-label small { color: rgba(255, 255, 255, .55); }
+
+.vacio-modulo { text-align: center; color: rgba(255, 255, 255, .75); padding: 3rem 1rem; margin: 0; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(14px); } }
+.aparece { animation: aparecer .45s cubic-bezier(.2, .8, .3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) { .aparece { animation: none; } }

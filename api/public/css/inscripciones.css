@@ -1,0 +1,63 @@
+/* ===== Inscripciones · el bote ===== */
+.CONFIRMADA, [data-estado="CONFIRMADA"] { --est: #7fe3d6; }
+.PENDIENTE, [data-estado="PENDIENTE"] { --est: #f7d38a; }
+.ASISTIO, [data-estado="ASISTIO"] { --est: #a8e6a1; }
+.NO_ASISTIO, [data-estado="NO_ASISTIO"] { --est: #ff9f8a; }
+.CANCELADA, [data-estado="CANCELADA"] { --est: #8a9aa4; }
+
+.rejilla-insc { display: grid; grid-template-columns: 330px 1fr; gap: 1.2rem; align-items: start; margin-bottom: 3rem; }
+.columna-bote { display: grid; gap: 1.2rem; min-width: 0; }
+
+/* Lista de actividades */
+.lista-act { list-style: none; margin: 0; padding: .5rem; max-height: 640px; overflow: auto; scrollbar-width: thin; }
+.item-act { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .8rem; width: 100%; padding: .75rem .85rem; border-radius: 1rem; }
+.item-act:hover { background: rgba(255, 255, 255, .06); }
+.item-act.sel { background: rgba(127, 227, 214, .12); box-shadow: inset 0 0 0 1px rgba(127, 227, 214, .35); }
+.item-act:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.item-act-texto { display: grid; min-width: 0; flex: 1; }
+.item-act-texto strong { font-weight: 600; font-size: .92rem; }
+.item-act-texto small { color: rgba(255, 255, 255, .6); font-size: .76rem; }
+.mini-cupo { font-size: .78rem; font-weight: 700; padding: .2rem .55rem; border-radius: 999px; background: rgba(127, 227, 214, .14); color: #7fe3d6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mini-cupo.lleno { background: #f6ecdc; color: #0b3d4a; }
+
+/* Muelle y bote */
+.ocupacion { display: flex; align-items: baseline; gap: .25rem; }
+.ocupacion span { font-family: "Fraunces", serif; font-size: 2.6rem; font-weight: 700; line-height: 1; color: #7fe3d6; font-variant-numeric: tabular-nums; }
+.ocupacion small { font-size: 1.1rem; color: rgba(255, 255, 255, .6); }
+.bote-marco {
+  margin-top: 1rem; padding: 1.2rem; border-radius: 1.2rem; overflow-x: auto;
+  background: repeating-linear-gradient(170deg, rgba(127, 227, 214, .035) 0 14px, transparent 14px 30px), rgba(0, 0, 0, .22);
+}
+.bote { display: block; width: 100%; min-width: 420px; height: auto; max-height: 300px; animation: mecer 6s ease-in-out infinite; transform-origin: center; }
+@keyframes mecer { 0%, 100% { transform: rotate(-.6deg) translateY(0); } 50% { transform: rotate(.6deg) translateY(-3px); } }
+.estela { fill: none; stroke: rgba(127, 227, 214, .25); stroke-width: 2; stroke-dasharray: 2 10; }
+.casco { fill: #f6ecdc; stroke: #d9c7a4; stroke-width: 3; }
+.borda { fill: #0e4552; }
+.pasillo { stroke: rgba(246, 236, 220, .25); stroke-width: 10; stroke-linecap: round; }
+.texto-proa { fill: rgba(246, 236, 220, .45); font: 700 11px "Plus Jakarta Sans", sans-serif; letter-spacing: .2em; }
+
+.asiento { cursor: pointer; outline: none; }
+.asiento.entra .cojin, .asiento.entra text { animation: subirAsiento .45s cubic-bezier(.34, 1.4, .64, 1) both; animation-delay: inherit; }
+@keyframes subirAsiento { from { opacity: 0; } }
+.asiento .cojin { fill: var(--est); stroke: #05222c; stroke-width: 2.5; transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+.asiento.libre .cojin { fill: rgba(255, 255, 255, .06); stroke: rgba(246, 236, 220, .45); stroke-dasharray: 4 3; }
+.asiento.extra .cojin { stroke: #ff9f8a; stroke-width: 3; }
+.asiento .inicial { fill: #06232c; font: 700 12px "Plus Jakarta Sans", sans-serif; text-anchor: middle; pointer-events: none; }
+.asiento .mas { fill: rgba(246, 236, 220, .7); font: 600 18px "Plus Jakarta Sans", sans-serif; text-anchor: middle; pointer-events: none; }
+.asiento:hover .cojin, .asiento:focus-visible .cojin { transform: scale(1.14); stroke: #fff; }
+.asiento.libre:hover .cojin, .asiento.libre:focus-visible .cojin { fill: rgba(127, 227, 214, .25); }
+.asiento.sel .cojin { stroke: #fff; stroke-width: 3.5; filter: drop-shadow(0 0 8px var(--est)); transform: scale(1.14); }
+
+.leyenda-asientos { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; font-size: .78rem; color: rgba(255, 255, 255, .72); }
+.leyenda-asientos span { display: inline-flex; align-items: center; gap: .4rem; }
+.asiento-ley { width: .85rem; height: .8rem; border-radius: .25rem; background: var(--est); display: inline-block; }
+.asiento-ley.libre { background: transparent; border: 1px dashed rgba(246, 236, 220, .6); }
+
+/* Ficha del pasajero */
+.estado-insc { font-size: .75rem; font-weight: 700; padding: .22rem .65rem; border-radius: 999px; background: var(--est); color: #06232c; white-space: nowrap; }
+.comentario { font-style: italic; color: rgba(255, 255, 255, .85); }
+.cambiar-estado { display: flex; flex-wrap: wrap; gap: .45rem; }
+.cambiar-estado .chip-sol { min-height: 36px; }
+
+@media (max-width: 991.98px) { .rejilla-insc { grid-template-columns: 1fr; } .lista-act { max-height: 280px; } }
+@media (prefers-reduced-motion: reduce) { .bote, .asiento.entra .cojin, .asiento.entra text { animation: none; } .asiento .cojin { transition: none; } }

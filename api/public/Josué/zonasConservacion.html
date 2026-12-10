@@ -3,138 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MarViva - Zonas de Conservación</title>
+  <title>MarViva · Zonas de conservación</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { background-color: #f8f9fa; }
-    main { margin-top: 2rem; }
-    .table { font-size: .92rem; }
-    .table td { vertical-align: middle; }
-    .table-responsive { background: white; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/vendor/liquid-glass/liquid-glass.css" rel="stylesheet">
+  <link href="/css/sitio.css" rel="stylesheet">
+  <link href="/css/tripulacion.css" rel="stylesheet">
+  <link href="/css/modulos.css" rel="stylesheet">
+  <link href="/css/zonas.css" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-      <a class="navbar-brand" href="zonasConservacion.html">MarViva</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Menú">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link active" href="zonasConservacion.html">Zonas de Conservación</a></li>
-          <li class="nav-item"><a class="nav-link" href="observacionesEspecies.html">Observaciones de Especies</a></li>
-          <li class="nav-item"><a class="nav-link" href="registrosResiduos.html">Registros de Residuos</a></li>
-        </ul>
+<body class="pagina-tripulacion">
+  <div class="escena-fondo" aria-hidden="true">
+    <canvas id="agua" class="capa-agua" data-lg-backdrop-source data-lg-dynamic></canvas>
+    <canvas id="burbujas" class="capa-burbujas"></canvas>
+    <div class="velo-escena"></div>
+  </div>
+
+  <div class="menu-flotante"><nav class="navbar navbar-expand-lg" data-tema="vidrio"></nav></div>
+
+  <main class="container contenido-tripulacion">
+    <header class="cabecera-modulo">
+      <p class="cabecera-etiqueta">Ambiental · Zonas</p>
+      <h1 class="cabecera-titulo">Zonas de conservación</h1>
+      <p class="cabecera-desc"><span id="contador">0</span> zonas protegidas en el mapa. Tocá un punto o una zona de la lista.</p>
+    </header>
+
+    <section class="barra-herramientas" aria-label="Herramientas">
+      <div class="lg-segmented filtro-vidrio" role="radiogroup" aria-label="Filtrar zonas"
+           data-lg-glass data-lg-preset="control" data-lg-scheme="dark">
+        <span class="lg-pill" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-value="todas">Todas</button>
+        <button type="button" role="radio" aria-checked="false" data-value="activas">Activas</button>
+        <button type="button" role="radio" aria-checked="false" data-value="inactivas">Inactivas</button>
       </div>
-    </div>
-  </nav>
-
-  <main class="container">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-      <div>
-        <h1 class="h3 mb-1">Zonas de Conservación</h1>
-        <p class="text-muted mb-0">Fundación MarViva · Gestión de zonas protegidas</p>
+      <div class="acciones-barra">
+        <button id="btnNuevo" class="btn-nuevo lg-glass" type="button" data-lg-glass data-lg-preset="control" data-lg-scheme="dark" data-lg-interactive>+ Nueva zona</button>
       </div>
-      <button id="btnNuevo" class="btn btn-success" type="button">Nuevo registro</button>
-    </div>
+    </section>
 
-    <div id="mensaje" class="alert alert-info d-none" role="alert"></div>
-
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="d-flex justify-content-between mb-3">
-          <h2 class="h5 mb-0">Registros</h2>
-          <span class="badge text-bg-primary" id="contador">0</span>
+    <section class="rejilla-zonas">
+      <!-- Mapa -->
+      <div class="solido marco-mapa-cr">
+        <div class="leyenda">
+          <span><i class="pin-ley activa"></i>Activa</span>
+          <span><i class="pin-ley"></i>Inactiva</span>
         </div>
-        <div class="table-responsive">
-          <table class="table table-striped table-hover">
-            <thead class="table-dark">
-              <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Nombre</th>
-                <th scope="col">Provincia</th>
-                <th scope="col">Tipo</th>
-                <th scope="col">Descripción</th>
-                <th scope="col">Ubicación</th>
-                <th scope="col">Activa</th>
-                <th scope="col">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="tablaRegistros"></tbody>
-          </table>
-        </div>
+        <svg id="mapa" class="mapa-cr" role="img" aria-label="Mapa de Costa Rica con las zonas de conservación"></svg>
+        <button type="button" id="recuadroCoco" class="recuadro-coco" hidden></button>
       </div>
-    </div>
+
+      <!-- Lista + ficha -->
+      <div class="columna-zonas">
+        <div class="solido ficha-zona" id="ficha" hidden aria-live="polite">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <span class="eti" id="fichaEti"></span>
+            <span class="estado-zona" id="fichaEstado"></span>
+          </div>
+          <h2 class="titulo-caja" id="fichaNombre"></h2>
+          <p class="tenue mb-2" id="fichaDesc"></p>
+          <p class="coordenadas" id="fichaCoord"></p>
+          <div class="acciones-fila">
+            <button type="button" class="btn-ficha" id="fichaEditar">Editar</button>
+            <button type="button" class="btn-ficha peligro" id="fichaEliminar">Eliminar</button>
+          </div>
+        </div>
+        <ul class="solido lista-zonas" id="lista" aria-label="Zonas"></ul>
+      </div>
+    </section>
   </main>
 
-  <div class="modal fade" id="modalFormulario" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+  <div id="mensaje" class="aviso d-none" role="status" aria-live="polite"></div>
+
+  <!-- Formulario -->
+  <div class="modal fade modal-vidrio" id="modalFormulario" tabindex="-1" aria-hidden="true" aria-labelledby="tituloModal">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5" id="tituloModal">Nuevo registro</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <h2 class="modal-title" id="tituloModal">Nueva zona</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <form id="formRegistro">
+        <form id="formRegistro" class="d-flex flex-column overflow-hidden">
           <div class="modal-body">
             <input type="hidden" id="registroId">
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="idZona" class="form-label">ID zona</label>
-                <input class="form-control" type="number" id="idZona" step="1" required>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="row g-3">
+                  <div class="col-4">
+                    <label for="idZona" class="form-label">ID zona</label>
+                    <input class="form-control campo-vidrio" type="number" id="idZona" min="1" step="1" required>
+                  </div>
+                  <div class="col-8">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input class="form-control campo-vidrio" type="text" id="nombre" required>
+                  </div>
+                  <div class="col-6">
+                    <label for="tipo" class="form-label">Tipo</label>
+                    <input class="form-control campo-vidrio" type="text" id="tipo" list="tiposZona" required>
+                    <datalist id="tiposZona"></datalist>
+                  </div>
+                  <div class="col-6">
+                    <label for="provincia" class="form-label">Provincia</label>
+                    <select class="form-select campo-vidrio" id="provincia" required>
+                      <option value="">Seleccione</option>
+                      <option>San José</option><option>Alajuela</option><option>Cartago</option><option>Heredia</option>
+                      <option>Guanacaste</option><option>Puntarenas</option><option>Limón</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="descripcion" class="form-label">Descripción</label>
+                    <textarea class="form-control campo-vidrio" id="descripcion" rows="3" required></textarea>
+                  </div>
+                  <div class="col-6">
+                    <label for="latitud" class="form-label">Latitud</label>
+                    <input class="form-control campo-vidrio" type="number" id="latitud" step="0.0001" min="-90" max="90" required>
+                  </div>
+                  <div class="col-6">
+                    <label for="longitud" class="form-label">Longitud</label>
+                    <input class="form-control campo-vidrio" type="number" id="longitud" step="0.0001" min="-180" max="180" required>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="activa" checked>
+                      <label class="form-check-label" for="activa">Zona activa</label>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="col-md-6">
-                <label for="nombre" class="form-label">Nombre</label>
-                <input class="form-control" type="text" id="nombre" required>
-              </div>
-              <div class="col-md-6">
-                <label for="provincia" class="form-label">Provincia</label>
-                <input class="form-control" type="text" id="provincia" required>
-              </div>
-              <div class="col-md-6">
-                <label for="tipo" class="form-label">Tipo</label>
-                <input class="form-control" type="text" id="tipo" required>
-              </div>
-              <div class="col-md-6">
-                <label for="descripcion" class="form-label">Descripción</label>
-                <input class="form-control" type="text" id="descripcion" required>
-              </div>
-              <div class="col-md-6">
-                <label for="activa" class="form-label">Activa</label>
-                <select class="form-select" id="activa" required>
-                  <option value="true">Sí</option>
-                  <option value="false">No</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label for="ubicacion" class="form-label">Ubicación (JSON)</label>
-                <input class="form-control" type="text" id="ubicacion" placeholder='{"type":"Point","coordinates":[-84.08,9.93]}' required>
+              <div class="col-lg-6">
+                <p class="form-label mb-2">Ubicación <small>(tocá el mapa para poner el punto)</small></p>
+                <svg id="mapaForm" class="mapa-cr mapa-form" role="img" aria-label="Mapa para escoger la ubicación"></svg>
               </div>
             </div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-            <button type="submit" class="btn btn-primary">Guardar</button>
+            <button type="button" class="btn-ficha" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn-ficha principal">Guardar</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+  <div class="modal fade modal-vidrio" id="modalEliminar" tabindex="-1" aria-hidden="true" aria-labelledby="tituloEliminar">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-5">Eliminar registro</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          <h2 class="modal-title" id="tituloEliminar">Eliminar zona</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
         <div class="modal-body">
-          ¿Querés eliminar esta zona de conservación? Esta acción no se puede deshacer.
+          ¿Querés eliminar <strong id="nombreEliminar"></strong>? Esta acción no se puede deshacer.
           <input type="hidden" id="registroEliminar">
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-          <button id="confirmarEliminar" type="button" class="btn btn-danger">Eliminar</button>
+          <button type="button" class="btn-ficha" data-bs-dismiss="modal">Cancelar</button>
+          <button id="confirmarEliminar" type="button" class="btn-ficha peligro">Eliminar</button>
         </div>
       </div>
     </div>
@@ -143,6 +168,11 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="/js/auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="js/zonasConservacion.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass.iife.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass-refraction.iife.js"></script>
+  <script src="/js/glass-init.js"></script>
+  <script src="/js/escena-agua.js"></script>
+  <script src="/js/mapa-cr.js"></script>
+  <script src="js/zonasConservacion.js"></script>
 </body>
 </html>

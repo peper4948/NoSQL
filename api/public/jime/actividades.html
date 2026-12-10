@@ -3,94 +3,203 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MarViva - Actividades</title>
+  <title>MarViva · Actividades</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body { background-color: #f8f9fa; }
-    main { margin-top: 2rem; }
-    .table { font-size: .92rem; }
-    .table td { vertical-align: middle; }
-    .table-responsive { background: white; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/vendor/liquid-glass/liquid-glass.css" rel="stylesheet">
+  <link href="/css/sitio.css" rel="stylesheet">
+  <link href="/css/tripulacion.css" rel="stylesheet">
+  <link href="/css/modulos.css" rel="stylesheet">
+  <link href="/css/actividades.css" rel="stylesheet">
 </head>
-<body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-      <a class="navbar-brand" href="actividades.html">MarViva</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Menú">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menuPrincipal">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="actividades.html">Actividades</a></li>
-          <li class="nav-item"><a class="nav-link" href="inscripciones.html">Inscripciones</a></li>
-          <li class="nav-item"><a class="nav-link" href="alianzas.html">Alianzas</a></li>
-        </ul>
+<body class="pagina-tripulacion">
+  <div class="escena-fondo" aria-hidden="true">
+    <canvas id="agua" class="capa-agua" data-lg-backdrop-source data-lg-dynamic></canvas>
+    <canvas id="burbujas" class="capa-burbujas"></canvas>
+    <div class="velo-escena"></div>
+  </div>
+
+  <div class="menu-flotante"><nav class="navbar navbar-expand-lg" data-tema="vidrio"></nav></div>
+
+  <main class="container contenido-tripulacion">
+    <header class="cabecera-modulo">
+      <p class="cabecera-etiqueta">Comunidad · Actividades</p>
+      <h1 class="cabecera-titulo">Actividades</h1>
+      <p class="cabecera-desc">Cada boya flota sobre la marea en la fecha de su actividad. Arrastrá la carta para moverte en el tiempo.</p>
+    </header>
+
+    <section class="barra-herramientas" aria-label="Herramientas">
+      <div class="lg-segmented filtro-vidrio" role="radiogroup" aria-label="Filtrar actividades"
+           data-lg-glass data-lg-preset="control" data-lg-scheme="dark">
+        <span class="lg-pill" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-value="todas">Todas</button>
+        <button type="button" role="radio" aria-checked="false" data-value="PROGRAMADA">Programadas</button>
+        <button type="button" role="radio" aria-checked="false" data-value="FINALIZADA">Finalizadas</button>
+        <button type="button" role="radio" aria-checked="false" data-value="CANCELADA">Canceladas</button>
       </div>
-    </div>
-  </nav>
-  <main class="container">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-      <div><h1 class="h3 mb-1">Actividades</h1><p class="text-muted mb-0">Fundación MarViva · Gestión de conservación marina</p></div>
-      <button id="btnNuevo" class="btn btn-success" type="button">Nuevo registro</button>
-    </div>
-    <div id="mensaje" class="alert alert-info d-none" role="alert"></div>
-    <div class="card shadow-sm"><div class="card-body">
-      <div class="d-flex justify-content-between mb-3">
-        <h2 class="h5 mb-0">Registros</h2><span class="badge text-bg-primary" id="contador">0</span>
+      <div class="acciones-barra">
+        <button id="btnNuevo" class="btn-nuevo lg-glass" type="button" data-lg-glass data-lg-preset="control" data-lg-scheme="dark" data-lg-interactive>+ Nueva actividad</button>
       </div>
-      <div class="table-responsive"><table class="table table-striped table-hover">
-        <thead class="table-dark"><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Proyecto</th><th scope="col">Zona</th><th scope="col">Responsable</th><th scope="col">Fecha</th><th scope="col">Cupo máximo</th><th scope="col">Estado</th><th scope="col">Acciones</th></tr></thead>
-        <tbody id="tablaRegistros"></tbody>
-      </table></div>
-    </div></div>
-  </main>
-  <div class="modal fade" id="modalFormulario" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg"><div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="tituloModal">Nuevo registro</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+    </section>
+
+    <!-- Próxima salida -->
+    <section class="solido proxima" id="proxima" aria-live="polite">
+      <div class="proxima-cuenta">
+        <span class="proxima-num" id="proximaDias">—</span>
+        <span class="proxima-unidad" id="proximaUnidad">días</span>
       </div>
-      <form id="formRegistro"><div class="modal-body">
-        <input type="hidden" id="registroId">
-        <div class="row g-3">
-          <div class="col-md-6"><label for="idActividad" class="form-label">ID actividad</label><input class="form-control" type="number" id="idActividad" step="1" required></div>
-          <div class="col-md-6"><label for="nombre" class="form-label">Nombre</label><input class="form-control" type="text" id="nombre" required></div>
-          <div class="col-md-6"><label for="tipo" class="form-label">Tipo de actividad</label><input class="form-control" type="text" id="tipo" required></div>
-          <div class="col-md-6"><label for="idProyecto" class="form-label">ID proyecto</label><input class="form-control" type="number" id="idProyecto" step="1" required></div>
-          <div class="col-md-6"><label for="idZona" class="form-label">ID zona</label><input class="form-control" type="number" id="idZona" step="1" required></div>
-          <div class="col-md-6"><label for="idResponsable" class="form-label">ID responsable</label><input class="form-control" type="number" id="idResponsable" step="1" required></div>
-          <div class="col-md-6"><label for="fecha" class="form-label">Fecha</label><input class="form-control" type="date" id="fecha" required></div>
-          <div class="col-md-6"><label for="cupoMaximo" class="form-label">Cupo máximo</label><input class="form-control" type="number" id="cupoMaximo" step="1" required></div>
-          <div class="col-md-6"><label for="descripcion" class="form-label">Descripción</label><input class="form-control" type="text" id="descripcion"></div>
-          <div class="col-md-6"><label for="estado" class="form-label">Estado</label><select class="form-select" id="estado"><option value="PROGRAMADA">Programada</option><option value="FINALIZADA">Finalizada</option><option value="CANCELADA">Cancelada</option></select></div>
+      <div class="proxima-texto">
+        <span class="eti">Próxima salida</span>
+        <h2 class="titulo-caja" id="proximaNombre">Sin actividades programadas</h2>
+        <p class="tenue m-0" id="proximaSub"></p>
+      </div>
+      <button type="button" class="btn-ficha" id="proximaVer" hidden>Ver en la carta</button>
+    </section>
+
+    <!-- Carta de mareas -->
+    <section class="solido carta" aria-label="Carta de mareas con las actividades">
+      <div class="carta-scroll" id="cartaScroll" tabindex="0" aria-label="Línea de tiempo. Usá las flechas para moverte.">
+        <svg id="carta" class="carta-svg" role="group" aria-label="Actividades en el tiempo"></svg>
+      </div>
+      <div class="carta-leyenda">
+        <span><i class="ley PROGRAMADA"></i>Programada</span>
+        <span><i class="ley FINALIZADA"></i>Finalizada</span>
+        <span><i class="ley CANCELADA"></i>Cancelada (hundida)</span>
+        <span><i class="ley" style="--est:#f7d38a"></i>Programada con fecha pasada</span>
+        <button type="button" class="accion-mini" id="irHoy">Ir a hoy</button>
+      </div>
+    </section>
+
+    <!-- Ficha -->
+    <section class="solido pad ficha-actividad" id="ficha" hidden aria-live="polite">
+      <div class="ficha-grid">
+        <div>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="estado-act" id="fichaEstado"></span>
+            <span class="eti" id="fichaEti"></span>
+          </div>
+          <h2 class="ficha-act-nombre" id="fichaNombre"></h2>
+          <p class="tenue" id="fichaDesc"></p>
+          <dl class="ficha-act-datos">
+            <div><dt>Fecha</dt><dd id="fichaFecha"></dd></div>
+            <div><dt>Zona</dt><dd id="fichaZona"></dd></div>
+            <div><dt>Proyecto</dt><dd id="fichaProyecto"></dd></div>
+            <div><dt>Responsable</dt><dd id="fichaResp"></dd></div>
+          </dl>
+        </div>
+        <div class="ficha-cupo">
+          <span class="eti">Cupo</span>
+          <div class="cupo-num"><span id="cupoInscritos">0</span><small id="cupoMax">/ 0</small></div>
+          <div class="cupo-barra"><span id="cupoBarra"></span></div>
+          <p class="tenue small mb-3" id="cupoTexto"></p>
+          <a class="btn-ficha principal w-100 text-center text-decoration-none" id="fichaInscripciones" href="#">Ver inscripciones</a>
+          <div class="acciones-fila">
+            <button type="button" class="btn-ficha" id="fichaEditar">Editar</button>
+            <button type="button" class="btn-ficha peligro" id="fichaEliminar">Eliminar</button>
+          </div>
         </div>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button type="submit" class="btn btn-primary">Guardar</button>
-      </div></form>
-    </div></div>
+    </section>
+  </main>
+
+  <div id="mensaje" class="aviso d-none" role="status" aria-live="polite"></div>
+
+  <div class="modal fade modal-vidrio" id="modalFormulario" tabindex="-1" aria-hidden="true" aria-labelledby="tituloModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="tituloModal">Nueva actividad</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formRegistro" class="d-flex flex-column overflow-hidden">
+          <div class="modal-body">
+            <input type="hidden" id="registroId">
+            <div class="row g-3">
+              <div class="col-md-8">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input class="form-control campo-vidrio" type="text" id="nombre" required>
+              </div>
+              <div class="col-md-4">
+                <label for="idActividad" class="form-label">ID actividad</label>
+                <input class="form-control campo-vidrio" type="number" id="idActividad" min="1" step="1" required>
+              </div>
+              <div class="col-md-4">
+                <label for="tipo" class="form-label">Tipo</label>
+                <input class="form-control campo-vidrio" type="text" id="tipo" list="tiposAct" required>
+                <datalist id="tiposAct"></datalist>
+              </div>
+              <div class="col-md-4">
+                <label for="fecha" class="form-label">Fecha</label>
+                <input class="form-control campo-vidrio" type="date" id="fecha" required>
+              </div>
+              <div class="col-md-4">
+                <label for="estado" class="form-label">Estado</label>
+                <select class="form-select campo-vidrio" id="estado">
+                  <option value="PROGRAMADA">Programada</option>
+                  <option value="FINALIZADA">Finalizada</option>
+                  <option value="CANCELADA">Cancelada</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="idZona" class="form-label">Zona</label>
+                <select class="form-select campo-vidrio" id="idZona" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="idProyecto" class="form-label">Proyecto</label>
+                <select class="form-select campo-vidrio" id="idProyecto" required></select>
+              </div>
+              <div class="col-md-6">
+                <label for="cupoMaximo" class="form-label">Cupo máximo</label>
+                <input class="form-control campo-vidrio" type="number" id="cupoMaximo" min="1" step="1" required>
+              </div>
+              <div class="col-md-6">
+                <label for="idResponsable" class="form-label">ID responsable</label>
+                <input class="form-control campo-vidrio" type="number" id="idResponsable" min="1" step="1" required>
+              </div>
+              <div class="col-12">
+                <label for="descripcion" class="form-label">Descripción</label>
+                <textarea class="form-control campo-vidrio" id="descripcion" rows="2"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-ficha" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn-ficha principal">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
-  <div class="modal fade" id="modalEliminar" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog"><div class="modal-content">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5">Eliminar registro</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+
+  <div class="modal fade modal-vidrio" id="modalEliminar" tabindex="-1" aria-hidden="true" aria-labelledby="tituloEliminar">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="tituloEliminar">Eliminar actividad</h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          ¿Querés eliminar <strong id="nombreEliminar"></strong>? Esta acción no se puede deshacer.
+          <input type="hidden" id="registroEliminar">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-ficha" data-bs-dismiss="modal">Cancelar</button>
+          <button id="confirmarEliminar" type="button" class="btn-ficha peligro">Eliminar</button>
+        </div>
       </div>
-      <div class="modal-body">
-        ¿Querés eliminar esta actividad? Esta acción no se puede deshacer.
-        <input type="hidden" id="registroEliminar">
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-        <button id="confirmarEliminar" type="button" class="btn btn-danger">Eliminar</button>
-      </div>
-    </div></div>
+    </div>
   </div>
+
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="/js/auth.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script type="module" src="js/actividades.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass.iife.js"></script>
+  <script src="/vendor/liquid-glass/liquid-glass-refraction.iife.js"></script>
+  <script src="/js/glass-init.js"></script>
+  <script src="/js/escena-agua.js"></script>
+  <script src="/js/comun-modulos.js"></script>
+  <script src="js/actividades.js"></script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+/* ===== Donantes · marea + mosaico ===== */
+
+/* La marea */
+.marea { position: relative; padding: 1.4rem 1.6rem 1.2rem; margin-bottom: 1.2rem; overflow: hidden; }
+.marea-texto { position: relative; z-index: 2; }
+.marea-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.2rem; margin: .3rem 0 .4rem; }
+.monto-total { font-family: "Fraunces", serif; font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; line-height: 1; color: #7fe3d6; font-variant-numeric: tabular-nums; text-shadow: 0 0 30px rgba(127, 227, 214, .35); }
+.monto-total.secundario { font-size: 1.8rem; color: #f6ecdc; text-shadow: none; }
+.marea-datos { display: flex; flex-wrap: wrap; gap: 1.4rem; color: rgba(255, 255, 255, .72); font-size: .92rem; }
+.marea-datos b { color: #fff; font-variant-numeric: tabular-nums; }
+.marea-svg { display: block; width: 100%; height: 200px; }
+.marea-area { fill: url(#gradMarea); }
+.marea-linea { fill: none; stroke: #7fe3d6; stroke-width: 2.5; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 6px rgba(127, 227, 214, .6)); }
+.marea-graf { position: relative; margin-top: .6rem; }
+.gotas { position: absolute; inset: 0; pointer-events: none; }
+.gota { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--c); border: 2px solid #05222c; box-shadow: 0 0 8px var(--c); pointer-events: auto; }
+.marea-ejes { position: relative; height: 1.1rem; margin-top: .3rem; }
+.marea-ejes span { position: absolute; top: 0; transform: translateX(-50%); font-size: .72rem; color: rgba(255, 255, 255, .55); white-space: nowrap; }
+.marea-ejes span.ini { transform: none; }
+.marea-ejes span.fin { transform: translateX(-100%); }
+
+/* Mosaico */
+.rejilla-donantes { display: grid; grid-template-columns: 1fr 330px; gap: 1.2rem; align-items: start; margin-bottom: 3rem; }
+.mosaico { position: relative; margin-top: .6rem; }
+.bloque {
+  all: unset; box-sizing: border-box; position: absolute; cursor: pointer; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: .1rem; padding: .7rem .8rem;
+  border: 3px solid rgba(5, 34, 44, .95); border-radius: 14px; color: #06232c;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 92%, #fff), var(--c));
+  animation: crecer .6s cubic-bezier(.34, 1.3, .64, 1) both; transition: filter .2s, transform .25s;
+}
+@keyframes crecer { from { opacity: 0; transform: scale(.6); } }
+.bloque:hover { filter: brightness(1.08); transform: scale(.985); }
+.bloque:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.bloque.sel { box-shadow: inset 0 0 0 3px #fff, 0 0 24px var(--c); z-index: 2; }
+.bloque.inactivo { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 45%, #0b3d4a) 0 8px, color-mix(in srgb, var(--c) 35%, #0b3d4a) 8px 16px); color: rgba(255, 255, 255, .85); }
+.bloque-nombre { font-weight: 700; font-size: .92rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; }
+.bloque-monto { font-family: "Fraunces", serif; font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+.bloque-pct { position: absolute; top: .55rem; right: .7rem; font-size: .72rem; font-weight: 800; opacity: .7; }
+.bloque.pequeno { padding: .45rem .5rem; }
+.bloque.pequeno .bloque-nombre { font-size: .72rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; white-space: normal; }
+.bloque.pequeno .bloque-pct { display: none; }
+
+/* Ficha */
+.tipo-don { font-size: .75rem; font-weight: 700; padding: .22rem .65rem; border-radius: 999px; background: var(--c); color: #06232c; }
+.estado-don { font-size: .75rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); color: rgba(255, 255, 255, .75); }
+.estado-don.activo { border-color: #7fe3d6; color: #7fe3d6; }
+.monto-grande { font-family: "Fraunces", serif; font-size: 2.3rem; font-weight: 700; color: #7fe3d6; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.datos-don { display: grid; gap: .7rem; margin: .8rem 0 0; }
+.datos-don dt { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: rgba(255, 255, 255, .55); }
+.datos-don dd { margin: .1rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.datos-don a { color: #7fe3d6; text-decoration: none; }
+.datos-don a:hover { text-decoration: underline; }
+
+/* Formulario */
+.moneda { max-width: 120px; }
+.campo-monto { font-family: "Fraunces", serif; font-size: 1.3rem; font-weight: 700; }
+.montos-rapidos { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+@media (max-width: 991.98px) { .rejilla-donantes { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .bloque { animation: none; transition: none; } }

@@ -1,0 +1,60 @@
+/* ===== Zonas de conservación · mapa + lista ===== */
+.rejilla-zonas { display: grid; grid-template-columns: 1.55fr 1fr; gap: 1.2rem; align-items: start; margin-bottom: 3rem; }
+.columna-zonas { display: grid; gap: 1.2rem; }
+
+.marco-mapa-cr { position: relative; padding: 1rem; overflow: hidden; }
+.mapa-cr { display: block; width: 100%; height: auto; }
+.provincia { fill: rgba(127, 227, 214, .1); stroke: rgba(127, 227, 214, .45); stroke-width: 1.2; stroke-linejoin: round; transition: fill .2s; }
+.provincia:hover { fill: rgba(127, 227, 214, .18); }
+
+.leyenda { position: absolute; top: 1rem; left: 1.2rem; display: flex; gap: 1rem; font-size: .78rem; color: rgba(255, 255, 255, .75); }
+.leyenda span { display: inline-flex; align-items: center; gap: .4rem; }
+.pin-ley { width: .7rem; height: .7rem; border-radius: 50%; background: #8a9aa4; display: inline-block; }
+.pin-ley.activa { background: #7fe3d6; box-shadow: 0 0 8px #7fe3d6; }
+
+/* Puntos */
+.pin { cursor: pointer; outline: none; animation: caerPin .5s cubic-bezier(.34, 1.4, .64, 1) both; }
+@keyframes caerPin { from { opacity: 0; transform-box: fill-box; } }
+.pin .nucleo { fill: #8a9aa4; stroke: #06232c; stroke-width: 2.5; transition: r .2s; }
+.pin.activa .nucleo { fill: #7fe3d6; }
+.pin .onda { fill: none; stroke: #7fe3d6; stroke-width: 2; opacity: 0; }
+.pin.activa .onda { animation: onda 2.6s ease-out infinite; }
+.pin:hover .nucleo, .pin:focus-visible .nucleo { r: 9; }
+.pin:focus-visible .nucleo { stroke: #fff; }
+.pin.sel .nucleo { fill: #f6ecdc; stroke: #fff; r: 10; }
+.pin.sel .onda { stroke: #f6ecdc; }
+@keyframes onda { 0% { r: 7; opacity: .8; } 100% { r: 26; opacity: 0; } }
+
+.recuadro-coco {
+  all: unset; cursor: pointer; position: absolute; left: 1.2rem; bottom: 1rem;
+  font-size: .8rem; padding: .45rem .8rem; border-radius: .8rem;
+  color: rgba(255, 255, 255, .85); border: 1px dashed rgba(127, 227, 214, .45); background: rgba(127, 227, 214, .06);
+}
+.recuadro-coco::before { content: ""; display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; background: #8a9aa4; margin-right: .45rem; }
+.recuadro-coco.activa::before { background: #7fe3d6; }
+.recuadro-coco.sel { border-style: solid; border-color: #f6ecdc; color: #fff; }
+.recuadro-coco:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Lista */
+.lista-zonas { list-style: none; margin: 0; padding: .5rem; max-height: 470px; overflow: auto; scrollbar-width: thin; }
+.item-zona { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: .8rem; width: 100%; padding: .7rem .8rem; border-radius: 1rem; }
+.item-zona:hover { background: rgba(255, 255, 255, .06); }
+.item-zona.sel { background: rgba(127, 227, 214, .12); box-shadow: inset 0 0 0 1px rgba(127, 227, 214, .35); }
+.item-zona:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.punto-estado { flex: 0 0 .65rem; height: .65rem; border-radius: 50%; background: #8a9aa4; }
+.punto-estado.activa { background: #7fe3d6; box-shadow: 0 0 8px #7fe3d6; }
+.item-texto { display: grid; min-width: 0; }
+.item-texto strong { font-weight: 600; font-size: .93rem; }
+.item-texto small { color: rgba(255, 255, 255, .6); font-size: .78rem; }
+
+/* Ficha */
+.ficha-zona { padding: 1.3rem 1.5rem; }
+.estado-zona { font-size: .75rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; background: #8a9aa4; color: #06232c; }
+.estado-zona.activa { background: #7fe3d6; }
+.coordenadas { font-variant-numeric: tabular-nums; font-size: .85rem; color: #7fe3d6; margin: 0; }
+
+/* Mapa del formulario */
+.mapa-form { cursor: crosshair; border-radius: 1rem; background: rgba(0, 0, 0, .18); padding: .5rem; }
+
+@media (max-width: 991.98px) { .rejilla-zonas { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pin, .pin.activa .onda { animation: none; } }
